@@ -48,26 +48,38 @@ export function Header() {
       setIsLoggedIn(true);
     }
 
-    // Fetch latest user data from API
+    // Fetch latest user data from API (only if API URL is configured)
     if (token) {
-      const fetchUser = async () => {
-        try {
-          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/json",
-            },
-          });
-          if (res.ok) {
-            const userData = await res.json();
-            setUser(userData);
-            localStorage.setItem("user", JSON.stringify(userData)); // cache
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (!apiUrl) {
+        console.warn("NEXT_PUBLIC_API_URL is not set; skipping user fetch");
+      } else {
+        const fetchUser = async () => {
+          try {
+            const url = apiUrl.endsWith("/") ? `${apiUrl}user` : `${apiUrl}/user`;
+            if (typeof window !== "undefined") {
+              // Helpful debug log when fetch fails in browser
+              console.debug("Fetching user from:", url);
+            }
+            const res = await fetch(url, {
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+              },
+            });
+            if (res.ok) {
+              const userData = await res.json();
+              setUser(userData);
+              localStorage.setItem("user", JSON.stringify(userData)); // cache
+            } else {
+              console.warn("Failed to fetch user, status:", res.status);
+            }
+          } catch (err) {
+            console.error("Error fetching user:", err);
           }
-        } catch (err) {
-          console.error(err);
-        }
-      };
-      fetchUser();
+        };
+        fetchUser();
+      }
     }
   }, []);
 
@@ -81,7 +93,9 @@ export function Header() {
   const getProfileImageUrl = (path?: string) => {
     if (!path) return "/placeholder.svg?height=40&width=40";
     if (path.startsWith("http")) return path;
-    return `${process.env.NEXT_PUBLIC_IMAGE_URL}/storage/${path}`;
+    const imageBase = process.env.NEXT_PUBLIC_IMAGE_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "";
+    if (!imageBase) return `/storage/${path}`;
+    return `${imageBase.replace(/\/$/, "")}/storage/${path}`;
   };
 
   const handleLogout = async () => {

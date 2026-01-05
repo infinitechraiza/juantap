@@ -81,24 +81,31 @@ export function LoginForm() {
         }
       }
     } catch (error: any) {
-      console.log("Login error response:", error.response);
+      console.log("Login error object:", error);
 
-      const message =
-        error.response?.data?.message || error.response?.data?.error || "";
-      console.log("MESSAGE:", error.response?.data);
-
-      if (message.toLowerCase().includes("account not verified")) {
-        console.log("FULL ERROR:", error.response?.data);
+      // Network/CORS error (no response)
+      if (!error?.response) {
+        console.error("Network or CORS error while attempting login:", error?.message || error);
         setErrors({
           general:
-            "Your account is not verified. Please verify your email before logging in.",
+            "Network error: Unable to reach the API. Check your backend and CORS settings.",
         });
-      } else if (error.response?.status === 422) {
-        setErrors({ general: message || "Invalid credentials." });
       } else {
-        console.log("Login error response:", message);
+        const status = error.response?.status;
+        const message = error.response?.data?.message || error.response?.data?.error || "";
+        console.log("Login error response data:", error.response?.data);
 
-        setErrors({ general: "Something went wrong. Please try again." });
+        if (message && message.toLowerCase().includes("account not verified")) {
+          setErrors({
+            general:
+              "Your account is not verified. Please verify your email before logging in.",
+          });
+        } else if (status === 422 || status === 401) {
+          // Clear, user-facing message for invalid credentials
+          setErrors({ general: "Invalid email or password." });
+        } else {
+          setErrors({ general: "Something went wrong. Please try again." });
+        }
       }
     } finally {
       setIsLoading(false);

@@ -25,7 +25,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
@@ -33,7 +33,7 @@ import { usePathname } from "next/navigation";
 interface SocialLink {
   id: string;
   username: string;
-  platform: string;
+  platform: string; 
   url: string;
   isVisible: boolean;
 }
@@ -66,6 +66,7 @@ export function LuxuryGold() {
   const [error, setError] = useState("");
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+ 
   const pathname = usePathname();
 
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
@@ -77,7 +78,7 @@ export function LuxuryGold() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -183,7 +184,7 @@ export function LuxuryGold() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: backgroundColor,
         color: textColor,
         fontFamily: fontFamily,
@@ -210,7 +211,7 @@ export function LuxuryGold() {
               className="flex items-center justify-center h-full text-white/70 text-sm"
               style={{
                 background: `linear-gradient(135deg, ${primary}, ${secondary})`,
-              }}
+              }} 
             />
           )}
         </div>
@@ -221,7 +222,7 @@ export function LuxuryGold() {
             className="w-24 h-24 rounded-full border-4 shadow-lg overflow-hidden bg-white/20 flex items-center justify-center"
             style={{
               borderColor: secondary,
-              boxShadow: `0 0 20px ${primary}60`,
+              boxShadow: `0 0 20px ${primary}60`, 
             }}
           >
             {profile.avatar ? (
@@ -241,19 +242,19 @@ export function LuxuryGold() {
             style={{
               fontFamily: "Playfair Display, serif",
               color: secondary,
-              textShadow: `0 0 10px ${primary}50`,
+              textShadow: `0 0 10px ${primary}50`, 
             }}
           >
             {profile.displayName || "Display Name"}
           </h1>
-
+ 
           {profile.location && (
             <div className="flex items-center gap-1 mt-1">
               <MapPin size={12} className="text-white/70" />
               <p className="text-xs text-white/70">{profile.location}</p>
             </div>
           )}
-
+ 
           {profile.bio && (
             <p className="mt-2 text-xs text-white/60 text-center leading-snug">
               {profile.bio}
@@ -268,7 +269,7 @@ export function LuxuryGold() {
               className="flex items-center justify-between rounded-lg p-3 text-sm"
               style={{
                 background: `linear-gradient(45deg, ${primary}20, ${secondary}10)`,
-                border: `1px solid ${primary}40`,
+                border: `1px solid ${primary}40`, 
               }}
             >
               <div className="flex items-center gap-2 text-white/90">
@@ -283,7 +284,7 @@ export function LuxuryGold() {
                   {profile.website}
                 </a>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.website!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -299,14 +300,14 @@ export function LuxuryGold() {
               className="flex items-center justify-between rounded-lg p-3 text-sm"
               style={{
                 background: `linear-gradient(45deg, ${primary}20, ${secondary}10)`,
-                border: `1px solid ${primary}40`,
+                border: `1px solid ${primary}40`, 
               }}
             >
               <div className="flex items-center gap-2 text-white/90">
                 <Mail size={16} style={{ color: secondary }} />
                 <span className="truncate">{profile.email}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.email!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -322,14 +323,14 @@ export function LuxuryGold() {
               className="flex items-center justify-between rounded-lg p-3 text-sm"
               style={{
                 background: `linear-gradient(45deg, ${primary}20, ${secondary}10)`,
-                border: `1px solid ${primary}40`,
+                border: `1px solid ${primary}40`, 
               }}
             >
               <div className="flex items-center gap-2 text-white/90">
                 <Phone size={16} style={{ color: secondary }} />
                 <span>{profile.phone}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.phone!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -345,7 +346,7 @@ export function LuxuryGold() {
         {profile.socialLinks && profile.socialLinks.length > 0 && (
           <div className="px-6 pb-4">
             <div className="border-t border-white/20 pt-4">
-              <h3
+              <h3 
                 className="text-xs font-medium mb-3 uppercase tracking-wide"
                 style={{ color: secondary }}
               >
@@ -362,7 +363,7 @@ export function LuxuryGold() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
 
                     return (
                       <a
@@ -392,7 +393,7 @@ export function LuxuryGold() {
           className="flex justify-around border-t p-4"
           style={{
             borderColor: `${primary}40`,
-            background: `linear-gradient(45deg, ${primary}10, ${secondary}05)`,
+            background: `linear-gradient(45deg, ${primary}10, ${secondary}05)`, 
           }}
         >
           <button
@@ -402,7 +403,7 @@ export function LuxuryGold() {
             <QrCode className="w-4 h-4 mb-1" style={{ color: secondary }} />
             QR Code
           </button>
-
+ 
           <button
             onClick={handleShare}
             className="flex flex-col items-center text-xs text-white/80 hover:text-white transition"
@@ -410,6 +411,7 @@ export function LuxuryGold() {
             <Share2 className="w-4 h-4 mb-1" style={{ color: secondary }} />
             Share
           </button>
+ 
         </div>
       </div>
 
@@ -454,4 +456,4 @@ export function LuxuryGold() {
       </Dialog>
     </div>
   );
-}
+} 

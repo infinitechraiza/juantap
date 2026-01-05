@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import { TemplateCard } from "@/components/templates/template-card";
 import { TemplateFilters } from "@/components/templates/template-filters";
 import type { Template } from "@/types/template";
@@ -67,14 +68,14 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
       t.category === "premium" &&
       t.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const router = useRouter();
+  const router = useRouter(); 
 
   // Fetch logged-in user
   useEffect(() => {
     const fetchUser = async () => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) return;
+        if (!token) return; 
 
         const res = await fetch(`${API_URL}/user-profile`, {
           headers: {
@@ -84,7 +85,7 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
         });
 
         if (!res.ok) throw new Error("Failed to fetch user");
-        const data = await res.json();
+        const data: any = await fetchJson(`${API_URL}/user-profile`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } }, false);
 
         setUser({
           id: data.id,
@@ -126,7 +127,7 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
     } else {
       router.push("/admin/");
     }
-  }, [router]);
+  }, [router]); 
 
   return (
     <section className="relative py-12 px-4 bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 overflow-hidden">
@@ -147,7 +148,7 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
         <TemplateFilters
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-        />
+        /> 
 
         {/* Free Templates */}
         <div className="mb-16">
@@ -164,7 +165,7 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {freeTemplates.map((template) => (
               <TemplateCard key={template.id} template={template} user={user} />
-            ))}
+            ))} 
           </div>
         </div>
 
@@ -183,10 +184,10 @@ export function TemplateGallery({ templates }: TemplateGalleryProps) {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {premiumTemplates.map((template) => (
               <TemplateCard key={template.id} template={template} user={user} />
-            ))}
+            ))} 
           </div>
         </div>
       </div>
     </section>
-  );
+  ); 
 }

@@ -27,7 +27,7 @@ export default function AdminPage() {
     }
 
   }, [router]);
-
+ 
   return (
     <div className="min-h-screen bg-gray-50 flex">
       <main className="flex-1">
@@ -42,7 +42,7 @@ export default function AdminPage() {
           </div>
 
           <StatsCards />
-
+ 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
             <ChartsSection />
             <TopTemplates />
@@ -50,5 +50,5 @@ export default function AdminPage() {
         </div>
       </main>
     </div>
-  );
+  ); 
 }

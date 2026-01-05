@@ -26,7 +26,7 @@ export default function AdminLayout({
         className={`flex-1 p-4 transition-all duration-300 ${
           isSidebarCollapsed ? "md:ml-16" : "md:ml-64"
         }`}
-      >
+      > 
         {/* Mobile toggle button */}
         <div className="md:hidden mb-4">
           <Button onClick={() => setSidebarOpen(true)}>
@@ -38,4 +38,4 @@ export default function AdminLayout({
       </main>
     </div>
   );
-}
+} 

@@ -15,7 +15,7 @@ interface ForgotPasswordFormData {
 
 interface FormErrors {
   email?: string;
-  general?: string;
+  general?: string; 
 }
 
 export function ForgotPasswordForm() {
@@ -79,7 +79,7 @@ export function ForgotPasswordForm() {
     if (errors.email) {
       setErrors((prev) => ({ ...prev, email: undefined }));
     }
-  };
+  }; 
 
   if (isSuccess) {
     return (
@@ -104,7 +104,7 @@ export function ForgotPasswordForm() {
           </div>
         </CardContent>
       </Card>
-    );
+    ); 
   }
 
   return (
@@ -117,7 +117,7 @@ export function ForgotPasswordForm() {
           {errors.general && (
             <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
               {errors.general}
-            </div>
+            </div> 
           )}
 
           <div className="space-y-2">
@@ -138,7 +138,7 @@ export function ForgotPasswordForm() {
             </div>
             {errors.email && (
               <p className="text-sm text-red-600">{errors.email}</p>
-            )}
+            )} 
           </div>
 
           <Button
@@ -158,5 +158,5 @@ export function ForgotPasswordForm() {
         </form>
       </CardContent>
     </Card>
-  );
+  ); 
 }

@@ -34,7 +34,7 @@ export type Payment = {
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
-const IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_URL!;
+const IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_URL!; 
 
 export const columns: ColumnDef<Payment>[] = [
   {
@@ -52,7 +52,7 @@ export const columns: ColumnDef<Payment>[] = [
         onCheckedChange={(value) => row.toggleSelected(!!value)}
         aria-label="Select row"
       />
-    ),
+    ), 
     enableSorting: false,
     enableHiding: false,
   },
@@ -61,18 +61,20 @@ export const columns: ColumnDef<Payment>[] = [
     id: "userName",
     header: "User",
     accessorFn: (row) => row.user?.name ?? "-",
+ 
   },
   {
     id: "templateName",
     header: "Template",
     accessorFn: (row) => row.template?.name ?? "-",
+ 
   },
   {
     accessorKey: "payment_method",
     header: "Method",
     cell: ({ row }) => (
       <span className="capitalize">{row.original.payment_method}</span>
-    ),
+    ), 
   },
   {
     accessorKey: "reference_number",
@@ -86,7 +88,7 @@ export const columns: ColumnDef<Payment>[] = [
       if (!notes) return "-";
 
       const isLong = notes.length > 50;
-      const preview = isLong ? notes.substring(0, 50) + "..." : notes;
+      const preview = isLong ? notes.substring(0, 50) + "..." : notes; 
 
       return (
         <div>
@@ -104,12 +106,12 @@ export const columns: ColumnDef<Payment>[] = [
                 </DialogHeader>
                 <div className="whitespace-pre-wrap text-sm text-gray-700">
                   {notes}
-                </div>
+                </div> 
               </DialogContent>
             </Dialog>
           )}
         </div>
-      );
+      ); 
     },
   },
 
@@ -130,32 +132,32 @@ export const columns: ColumnDef<Payment>[] = [
       const price = row.template?.price;
       const numericPrice =
         typeof price === "string" ? parseFloat(price) : price;
-      return numericPrice ? `₱${numericPrice.toFixed(2)}` : "₱0.00";
+      return numericPrice ? `₱${numericPrice.toFixed(2)}` : "₱0.00"; 
     },
   },
   {
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.original.status;
+      const status = row.original.status; 
       const styles: Record<string, string> = {
         approved: "bg-green-100 text-green-800 hover:bg-green-100",
         disapproved: "bg-red-100 text-red-800 hover:bg-red-100",
         pending: "bg-yellow-100 text-yellow-800 hover:bg-yellow-100",
       };
-      return <Badge className={styles[status]}>{status}</Badge>;
+      return <Badge className={styles[status]}>{status}</Badge>; 
     },
   },
   {
     accessorKey: "submitted_at",
     header: "Submitted At",
     cell: ({ row }) => {
-      const date = new Date(row.original.submitted_at);
+      const date = new Date(row.original.submitted_at); 
       return date.toLocaleDateString("en-US", {
         day: "2-digit",
         month: "short",
         year: "numeric",
-      });
+      }); 
     },
   },
   {
@@ -172,7 +174,7 @@ export const columns: ColumnDef<Payment>[] = [
               "_blank"
             )
           }
-        >
+        > 
           <Eye className="w-4 h-4" />
         </Button>
       ) : (
@@ -215,7 +217,7 @@ export const columns: ColumnDef<Payment>[] = [
             toast.error("Something went wrong");
           }
         }
-      };
+      }; 
 
       return (
         <DropdownMenu>
@@ -231,7 +233,7 @@ export const columns: ColumnDef<Payment>[] = [
                   size="sm"
                   className="w-full bg-green-600 hover:bg-green-700 text-white"
                   onClick={() => handleAction(payment.id, "approve")}
-                >
+                > 
                   Approve
                 </Button>
               </DropdownMenuItem>
@@ -242,7 +244,7 @@ export const columns: ColumnDef<Payment>[] = [
                   size="sm"
                   className="w-full bg-red-600 hover:bg-red-700 text-white"
                   onClick={() => handleAction(payment.id, "disapprove")}
-                >
+                > 
                   Disapprove
                 </Button>
               </DropdownMenuItem>
@@ -252,4 +254,4 @@ export const columns: ColumnDef<Payment>[] = [
       );
     },
   },
-];
+]; 

@@ -17,7 +17,7 @@ export function TopTemplates() {
   const paginatedTemplates = topTemplates.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
-  )
+  ) 
 
   useEffect(() => {
     async function fetchTopTemplates() {
@@ -35,12 +35,21 @@ export function TopTemplates() {
           },
         })
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        if (!res.ok) {
+          if (res.status === 404) {
+            console.warn("Top templates endpoint returned 404; falling back to empty list")
+            setTopTemplates([])
+            setCurrentPage(1)
+            return
+          }
+          const text = await res.text().catch(() => null)
+          throw new Error(`HTTP ${res.status}${text ? ` - ${text}` : ""}`)
+        }
 
         let data = await res.json()
 
         data = data.sort((a, b) => (b.unlocks ?? 0) - (a.unlocks ?? 0))
-
+ 
         setTopTemplates(data)
         setCurrentPage(1)
       } catch (err) {
@@ -69,7 +78,7 @@ export function TopTemplates() {
       </CardHeader>
       <CardContent>
         {paginatedTemplates.length === 0 ? (
-          <p className="text-sm text-gray-500">No data available</p>
+          <p className="text-sm text-gray-500">No data available</p> 
         ) : (
           <div className="space-y-4">
             {paginatedTemplates.map((template, index) => (
@@ -131,7 +140,7 @@ export function TopTemplates() {
               </div>
             ))}
 
-            {/* Pagination Controls */}
+            {/* Pagination Controls */} 
             {totalPages > 1 && (
               <div className="flex justify-between items-center pt-4">
                 <Button
@@ -142,7 +151,7 @@ export function TopTemplates() {
                 >
                   Previous
                 </Button>
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-gray-600"> 
                   Page {currentPage} of {totalPages}
                 </span>
                 <Button
@@ -150,6 +159,7 @@ export function TopTemplates() {
                   size="sm"
                   onClick={handleNext}
                   disabled={currentPage === totalPages}
+ 
                 >
                   Next
                 </Button>
@@ -160,4 +170,4 @@ export function TopTemplates() {
       </CardContent>
     </Card>
   )
-}
+} 

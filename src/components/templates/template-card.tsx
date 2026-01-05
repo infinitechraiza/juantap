@@ -12,12 +12,13 @@ import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface TemplateCardProps {
-  template: Template;
+  template: Template; 
   user?: User;
 }
 
 export function TemplateCard({ template, user }: TemplateCardProps) {
   const router = useRouter();
+ 
   const isPremium = template.category === "premium";
   const hasDiscount = !!(template.original_price && template.discount);
   const [showRealPreview, setShowRealPreview] = useState(false);
@@ -53,7 +54,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
               className="w-full h-full object-cover blur-sm scale-105"
             />
           )}
-        </div>
+        </div> 
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-2">
@@ -79,7 +80,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
               variant="secondary"
               className="p-1.5 rounded-lg bg-yellow-100 text-yellow-700 border-yellow-200"
             >
-              <Star className="w-5 h-5 mr-1" />
+              <Star className="w-5 h-5 mr-1" /> 
               Popular
             </Badge>
           )}
@@ -88,7 +89,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
         {/* Discount Badge */}
         {isPremium && hasDiscount && (
           <div className="absolute top-3 right-3">
-            <Badge variant="destructive" className="p-1.5 rounded-xl bg-red-500">
+            <Badge variant="destructive" className="p-1.5 rounded-xl bg-red-500"> 
               -{template.discount}%
             </Badge>
           </div>
@@ -115,7 +116,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
         </div>
       </div>
 
-      <CardContent className="w-full h-full ">
+      <CardContent className="w-full h-full "> 
         <div className="flex items-start justify-between mb-2">
           <h3 className="font-semibold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">
             {template.name}
@@ -128,7 +129,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
 
         <div className="flex flex-wrap gap-1 mb-3">
           {template.tags?.slice(0, 3).map((tag) => (
-            <Badge key={tag} variant="outline" className="p-1.5 rounded-lg text-xs">
+            <Badge key={tag} variant="outline" className="p-1.5 rounded-lg text-xs"> 
               {tag}
             </Badge>
           ))}
@@ -139,7 +140,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
         <div className="flex items-center justify-between w-full">
           {/* 👤 Author Info */}
           <div className="flex items-center gap-2">
-            {template.user?.avatar_url ? (
+            {template.user?.avatar_url ? ( 
               <img
                 src={template.user.avatar_url}
                 alt={template.user.name || "Author"}
@@ -168,7 +169,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
                 </div>
               ) : (
                 <span className="text-lg font-bold text-gray-900">
-                  ₱{template.price}
+                  ₱{template.price} 
                 </span>
               )
             ) : (
@@ -186,7 +187,7 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
               >
                 {isPremium ? "Get Premium" : "Use Free"}
               </Button>
-            </Link>
+            </Link> 
           </div>
         </div>
       </CardFooter>

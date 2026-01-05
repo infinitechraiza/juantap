@@ -42,7 +42,7 @@ export interface Template {
 }
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 const IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_URL!;
-const FRONTEND_URL = process.env.NEXT_PUBLIC_FRONTEND_URL!;
+const FRONTEND_URL = process.env.NEXT_PUBLIC_FRONTEND_URL!; 
 
 // ✅ Fetch templates (authenticated if token exists)
 export async function fetchTemplates(): Promise<Template[]> {
@@ -58,7 +58,7 @@ export async function fetchTemplates(): Promise<Template[]> {
     return response.data.templates ?? response.data;
   } catch (error) {
     console.error("Error fetching templates:", error);
-    return [];
+    return []; 
   }
 }
 
@@ -66,8 +66,10 @@ export async function fetchTemplates(): Promise<Template[]> {
 export async function getAllTemplates(): Promise<Template[]> {
   const res = await fetch(`${API_URL}/templates`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch templates");
-  return res.json();
+  const data = await res.json();
+  return data.templates ?? data; // Handle both response formats
 }
+
 
 // ✅ Fetch template by slug
 export async function getTemplateBySlug(slug: string): Promise<Template> {
@@ -75,20 +77,20 @@ export async function getTemplateBySlug(slug: string): Promise<Template> {
     cache: "no-store",
   });
   if (!res.ok) throw new Error("Template not found");
-  return res.json();
+  return res.json(); 
 }
 
 // ✅ Fetch template by ID
 export async function getTemplateById(id: string): Promise<Template> {
   const res = await fetch(`${API_URL}/templates/${id}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Template not found");
-  return res.json();
+  return res.json(); 
 }
 
 // ✅ Get current user (with profile + socials, normalized avatar URL)
 export async function getCurrentUser(): Promise<User | null> {
   const token =
-    typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    typeof window !== "undefined" ? localStorage.getItem("token") : null; 
   if (!token) return null;
 
   try {
@@ -136,7 +138,7 @@ export async function getCurrentUser(): Promise<User | null> {
 // src/lib/template-data.ts
 export async function getUserTemplatesWithStatus(): Promise<Template[]> {
   const token =
-    typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    typeof window !== "undefined" ? localStorage.getItem("token") : null; 
   if (!token) return [];
 
   try {
@@ -149,7 +151,7 @@ export async function getUserTemplatesWithStatus(): Promise<Template[]> {
     });
 
     if (!res.ok)
-      throw new Error("Failed to fetch user's templates with status");
+      throw new Error("Failed to fetch user's templates with status"); 
 
     return await res.json();
   } catch (err) {
@@ -173,7 +175,7 @@ export async function fetchTemplatesWithStats(): Promise<Template[]> {
     const stats: any[] = await statsRes.json();
 
     return templates.map((tpl) => {
-      const stat = stats.find((s) => s.id === tpl.id);
+      const stat = stats.find((s) => s.id === tpl.id); 
       return {
         ...tpl,
         unlocks: stat?.unlocks ?? 0,
@@ -183,7 +185,7 @@ export async function fetchTemplatesWithStats(): Promise<Template[]> {
     });
   } catch (err) {
     console.error("Error fetching templates with stats:", err);
-    return [];
+    return []; 
   }
 }
 
@@ -191,7 +193,7 @@ export async function fetchTemplatesWithStats(): Promise<Template[]> {
 export async function getSavedTemplates(): Promise<Template[]> {
   const token =
     typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  if (!token) return [];
+  if (!token) return []; 
 
   try {
     const res = await fetch(`${API_URL}/templates1/saved`, {
@@ -208,7 +210,7 @@ export async function getSavedTemplates(): Promise<Template[]> {
     return Array.isArray(data) ? data : [];
   } catch (err) {
     console.error("Error fetching saved templates:", err);
-    return [];
+    return []; 
   }
 }
 
@@ -216,7 +218,7 @@ export async function getSavedTemplates(): Promise<Template[]> {
 export async function getBoughtTemplates(): Promise<Template[]> {
   const token =
     typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  if (!token) return [];
+  if (!token) return []; 
 
   try {
     const res = await fetch(`${API_URL}/templates1/boughted`, {
@@ -233,11 +235,11 @@ export async function getBoughtTemplates(): Promise<Template[]> {
     return Array.isArray(data?.data) ? data.data : [];
   } catch (err) {
     console.error("Error fetching bought templates:", err);
-    return [];
+    return []; 
   }
 }
 
 // ✅ Export constants (in case you need them in components)
 export { API_URL, IMAGE_URL, FRONTEND_URL };
 
-//template-gallery
+//template-gallery 

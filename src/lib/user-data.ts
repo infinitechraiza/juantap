@@ -24,7 +24,7 @@ export interface UserProfile {
   };
   isActive: boolean;
   createdAt: string;
-  updatedAt: string;
+  updatedAt: string; 
 }
 
 // Mock user data - replace with actual database calls
@@ -102,5 +102,5 @@ export async function updateUserProfile(
   
   console.log("Profile updated:", updatedProfile);
 
-  return updatedProfile;
+  return updatedProfile; 
 }

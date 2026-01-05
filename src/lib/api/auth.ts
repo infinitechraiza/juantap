@@ -1,7 +1,7 @@
 // lib/api/auth.ts
 import axios from "axios"
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api"; 
 
 export interface RegisterPayload {
   name: string
@@ -25,7 +25,7 @@ export async function sendVerificationEmail() {
     {
       withCredentials: true,
     }
-  );
+  ); 
 }
 
 export async function checkIfEmailVerified() {

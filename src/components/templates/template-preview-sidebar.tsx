@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PaymentModal } from "@/components/templates/payment-modal";
 import { Download, Share2, Crown, CheckCircle, Loader2 } from "lucide-react";
+import { fetchJson } from "@/lib/fetchJson";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { toast, Toaster } from "sonner";
@@ -41,7 +42,7 @@ export function TemplatePreviewSidebar({
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     };
-  };
+  }; 
 
   // --- Fetch initial statuses ---
   useEffect(() => {
@@ -51,7 +52,7 @@ export function TemplatePreviewSidebar({
           headers: authHeaders(),
         });
         if (!res.ok) throw new Error("Failed to fetch saved templates");
-        const data = await res.json();
+        const data: any = await fetchJson(`${API_URL}/templates1/saved`, { headers }, false);
         const found = data.find((t: any) => t.slug === template.slug);
         if (found) setSavedStatus(found.status);
       } catch (err) {
@@ -189,7 +190,7 @@ export function TemplatePreviewSidebar({
     } finally {
       setIsSharing(false);
     }
-  };
+  }; 
 
   const handleGetTemplate = () => {
     if (isPremium) {
@@ -204,7 +205,7 @@ export function TemplatePreviewSidebar({
     } else {
       savedStatus === "saved" ? unsaveTemplate() : saveTemplate();
     }
-  };
+  }; 
 
   return (
     <>
@@ -213,13 +214,13 @@ export function TemplatePreviewSidebar({
       <div className="space-y-6 mt-2">
         {/* Purchase Card */}
         <Card className="p-4 mx-6 lg:mx-0">
-          <CardHeader className="flex items-center gap-2">
+          <CardHeader className="flex items-center gap-2"> 
             <CardTitle className="flex items-center gap-2">
               {isPremium && <Crown className="w-5 h-5 text-yellow-600" />}
               {isPremium ? "Premium Template" : "Free Template"}
             </CardTitle>
           </CardHeader>
-
+ 
           <CardContent className="space-y-4">
             <div className="text-center">
               {isPremium ? (
@@ -231,7 +232,7 @@ export function TemplatePreviewSidebar({
                     <span className="ml-2 text-xl text-gray-500 line-through">
                       ₱{template.originalPrice}
                     </span>
-                  )}
+                  )} 
                   <p className="text-sm text-gray-600">One-time payment</p>
                 </>
               ) : (
@@ -243,7 +244,7 @@ export function TemplatePreviewSidebar({
                     {savedStatus === "saved"
                       ? "Already saved"
                       : "No payment required"}
-                  </p>
+                  </p> 
                 </>
               )}
             </div>
@@ -251,7 +252,7 @@ export function TemplatePreviewSidebar({
             <Button
               onClick={handleGetTemplate}
               disabled={isSavingTemplate || isPurchasing || isLoadingStatus} // <-- add isLoadingStatus here
-              className={`w-full mt-4 ${
+              className={`w-full mt-4 ${ 
                 isPremium
                   ? savedStatus === "pending"
                     ? "bg-gradient-to-r from-green-400 to-green-600 hover:from-green-500 hover:to-green-700"
@@ -265,7 +266,7 @@ export function TemplatePreviewSidebar({
               {(isSavingTemplate || isPurchasing) && (
                 <Loader2 className="w-4 h-4 animate-spin" />
               )}
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4" /> 
               {isPremium
                 ? savedStatus === "bought"
                   ? "Owned"
@@ -276,7 +277,7 @@ export function TemplatePreviewSidebar({
                 ? "Unsave"
                 : "Save Free"}
             </Button>
-
+ 
             {/* Used/Unused toggle */}
             {(savedStatus === "saved" || savedStatus === "bought") && (
               <Button
@@ -291,7 +292,7 @@ export function TemplatePreviewSidebar({
               >
                 {isTogglingUsed && (
                   <Loader2 className="w-4 h-4 animate-spin" />
-                )}
+                )} 
                 {usedStatus === "used" ? "Mark as Unused" : "Mark as Used"}
               </Button>
             )}
@@ -304,7 +305,7 @@ export function TemplatePreviewSidebar({
                 className="w-full flex-1"
               >
                 {isSharing && <Loader2 className="w-4 h-4 animate-spin" />}
-                <Share2 className="w-4 h-4" />
+                <Share2 className="w-4 h-4" /> 
                 Share
               </Button>
             </div>
@@ -324,7 +325,7 @@ export function TemplatePreviewSidebar({
                 {isPremium ? "Premium" : "Free"}
               </Badge>
             </div>
-
+ 
             <div className="flex justify-between">
               <span className="text-gray-600">Layout Style</span>
               <span className="font-medium capitalize">{template.layout}</span>
@@ -347,7 +348,7 @@ export function TemplatePreviewSidebar({
                 "Priority support",
                 "Lifetime updates",
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2 ml-4">
+                <div key={i} className="flex items-center gap-2 ml-4"> 
                   <CheckCircle className="w-4 h-4 text-green-600" />
                   <span className="text-sm">{item}</span>
                 </div>
@@ -371,5 +372,5 @@ export function TemplatePreviewSidebar({
         }}
       />
     </>
-  );
+  ); 
 }

@@ -1,6 +1,6 @@
 import { RegisterForm } from "@/components/auth/register-form";
 import { Logo } from "@/components/blocks/logo";
-import Link from "next/link";
+import Link from "next/link"; 
 
 export default function RegisterPage() {
   return (
@@ -22,7 +22,7 @@ export default function RegisterPage() {
         </div>
 
         {/* Register Form */}
-        <RegisterForm />
+        <RegisterForm /> 
 
         {/* Footer */}
         <div className="text-center mt-6">
@@ -38,5 +38,5 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

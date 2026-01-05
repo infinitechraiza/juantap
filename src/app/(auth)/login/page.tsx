@@ -1,6 +1,6 @@
 import { LoginForm } from "@/components/auth/login-form";
 import { Logo } from "@/components/blocks/logo";
-import Link from "next/link";
+import Link from "next/link"; 
 
 export default function LoginPage() {
   return (
@@ -18,7 +18,7 @@ export default function LoginPage() {
         </div>
 
         {/* Login Form */}
-        <LoginForm />
+        <LoginForm /> 
 
         {/* Footer */}
         <div className="text-center mt-6">
@@ -34,5 +34,5 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

@@ -8,7 +8,7 @@ interface SocialLinkCardProps {
 }
 
 export function SocialLinkCard({ link }: SocialLinkCardProps) {
-  const Icon = getSocialIcon(link.icon);
+  const Icon = getSocialIcon(link.icon); 
 
   return (
     <Button
@@ -31,5 +31,5 @@ export function SocialLinkCard({ link }: SocialLinkCardProps) {
         </div>
       </a>
     </Button>
-  );
+  ); 
 }

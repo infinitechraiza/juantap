@@ -11,7 +11,7 @@ export function TemplatePreviewContent({
   template,
 }: TemplatePreviewContentProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6"> 
       {/* Template Details */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Colors */}
@@ -65,7 +65,7 @@ export function TemplatePreviewContent({
               />
               <span className="text-xs text-gray-600">Text</span>
             </div>
-          </div>
+          </div> 
         </Card>
 
         {/* Typography */}
@@ -91,7 +91,7 @@ export function TemplatePreviewContent({
                 className="text-base"
                 style={{ fontFamily: template?.fonts?.body ?? "sans-serif" }}
               >
-                {!template?.fonts?.body ? "N/A" : template?.fonts?.body}
+                {!template?.fonts?.body ? "N/A" : template?.fonts?.body} 
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export function TemplatePreviewContent({
             (template?.features ?? []).map((feature) => (
               <div key={feature} className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full" />
-                <span className="text-sm text-gray-700">{feature}</span>
+                <span className="text-sm text-gray-700">{feature}</span> 
               </div>
             ))
           ) : (
@@ -133,7 +133,7 @@ export function TemplatePreviewContent({
                 key={tag}
                 variant="outline"
                 className="flex px-2 pb-1 items-center rounded-lg"
-              >
+              > 
                 {tag}
               </Badge>
             ))
@@ -143,5 +143,5 @@ export function TemplatePreviewContent({
         </div>
       </Card>
     </div>
-  );
+  ); 
 }

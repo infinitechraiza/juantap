@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { Logo } from "@/components/blocks/logo";
+import { fetchJson } from "@/lib/fetchJson";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
@@ -56,10 +57,20 @@ export default function ResetPasswordPage() {
         }
       );
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to reset password");
+      let data: any = null
+      try {
+        data = await fetchJson(`${process.env.NEXT_PUBLIC_API_URL}/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            token,
+            email,
+            password,
+            password_confirmation: confirmPassword,
+          }),
+        })
+      } catch (e: any) {
+        throw new Error(e?.message || "Failed to reset password")
       }
 
       setSuccess("Password reset successful. Redirecting to login...");
@@ -73,7 +84,7 @@ export default function ResetPasswordPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }; 
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
@@ -86,7 +97,7 @@ export default function ResetPasswordPage() {
             </Link>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">
               Reset your password
-            </h1>
+            </h1> 
             <p className="text-gray-600 text-sm">
               Enter your new password and confirm it below.
             </p>
@@ -137,5 +148,5 @@ export default function ResetPasswordPage() {
         </CardContent>
       </Card>
     </div>
-  );
+  ); 
 }

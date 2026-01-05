@@ -86,7 +86,7 @@ export default function EditTemplatePage() {
         socialStyle: template.socialStyle,
         connectStyle: template.connectStyle,
         is_hidden: template.is_hidden,
-        // Convert to JSON strings for Laravel
+        // Convert to JSON strings for Laravel 
         features: JSON.stringify(template.features),
         colors: JSON.stringify(template.colors),
         fonts: JSON.stringify(template.fonts),
@@ -125,7 +125,7 @@ export default function EditTemplatePage() {
   };
 
   if (loading) return <p>Loading template...</p>;
-  if (!template) return <p>Template not found</p>;
+  if (!template) return <p>Template not found</p>; 
 
   // Update color helper
   const updateColor = (key: string, value: string) => {
@@ -136,7 +136,7 @@ export default function EditTemplatePage() {
         [key]: value,
       },
     });
-  };
+  }; 
 
   return (
     <div className="p-6">
@@ -368,5 +368,5 @@ export default function EditTemplatePage() {
         </Card>
       </div>
     </div>
-  );
+  ); 
 }

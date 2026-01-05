@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -25,7 +26,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
@@ -33,7 +34,7 @@ import { usePathname } from "next/navigation";
 interface SocialLink {
   id: string;
   username: string;
-  platform: string;
+  platform: string; 
   url: string;
   isVisible: boolean;
 }
@@ -77,7 +78,7 @@ export function NatureOrganic() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -104,10 +105,7 @@ export function NatureOrganic() {
           headers = { ...headers, Authorization: `Bearer ${token}` };
         }
 
-        const res = await fetch(endpoint, { headers });
-        if (!res.ok) throw new Error("Failed to fetch profile");
-
-        const data = await res.json();
+        const data: any = await fetchJson(endpoint, { headers }, false);
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -126,7 +124,7 @@ export function NatureOrganic() {
             backgroundColor: data.profile?.background_value || "#f0fdf4",
             textColor: data.profile?.textColor || "#14532d",
             fontFamily:
-              data.profile?.font_style || "'Source Sans Pro', sans-serif",
+              data.profile?.font_style || "'Source Sans Pro', sans-serif", 
             primary: data.profile?.primary || "#22c55e",
             secondary: data.profile?.secondary || "#16a34a",
             accent: data.profile?.accent || "#84cc16",
@@ -185,7 +183,7 @@ export function NatureOrganic() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: bg,
         color: text,
         fontFamily: font,
@@ -193,6 +191,7 @@ export function NatureOrganic() {
     >
       {/* Card Container */}
       <div className="w-full max-w-xs bg-white shadow-lg rounded-2xl overflow-hidden border border-gray-200 transition hover:shadow-xl hover:-translate-y-1 duration-300">
+ 
         {/* Cover Image */}
         <div className="h-28 w-full" style={{ backgroundColor: primary }}>
           {profile?.coverImage ? (
@@ -207,7 +206,7 @@ export function NatureOrganic() {
               style={{
                 background: `linear-gradient(135deg, ${primary}, ${secondary})`,
               }}
-            ></div>
+            ></div> 
           )}
         </div>
 
@@ -229,7 +228,7 @@ export function NatureOrganic() {
           </div>
 
           {/* Online Status */}
-          <span
+          <span 
             className="absolute top-16 right-[35%] text-white text-xs px-2 py-0.5 rounded-full"
             style={{ backgroundColor: accent }}
           >
@@ -240,7 +239,7 @@ export function NatureOrganic() {
           <h1
             className="mt-4 text-lg font-semibold"
             style={{ color: secondary }}
-          >
+          > 
             {profile?.displayName || "Display Name"}
           </h1>
           {profile?.location && (
@@ -263,7 +262,7 @@ export function NatureOrganic() {
               <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
                 Contact
               </h3>
-
+ 
               {profile?.email && (
                 <div className="flex items-center justify-between bg-gray-50 rounded-lg p-2 text-xs">
                   <div className="flex items-center gap-2 text-gray-700">
@@ -272,7 +271,7 @@ export function NatureOrganic() {
                   </div>
 
                   <button
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-gray-400 hover:text-gray-600" 
                     onClick={() => copyToClipboard(profile.email!)}
                   >
                     <Copy size={12} />
@@ -288,7 +287,7 @@ export function NatureOrganic() {
                   </div>
 
                   <button
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-gray-400 hover:text-gray-600" 
                     onClick={() => copyToClipboard(profile.phone!)}
                   >
                     <Copy size={12} />
@@ -334,7 +333,7 @@ export function NatureOrganic() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
                     return (
                       <a
                         key={link.id}
@@ -358,14 +357,14 @@ export function NatureOrganic() {
         <div className="border-t border-gray-200 bg-gray-50">
           <div className="flex justify-around p-3">
             <button
-              onClick={() => setIsQRModalOpen(true)}
+              onClick={() => setIsQRModalOpen(true)} 
               className="flex flex-col items-center text-xs hover:opacity-70 transition"
               style={{ color: secondary }}
             >
               <QrCode className="w-4 h-4 mb-1" />
               <span>QR Code</span>
             </button>
-
+ 
             <button
               onClick={handleShare}
               className="flex flex-col items-center text-xs hover:opacity-70 transition"
@@ -374,6 +373,7 @@ export function NatureOrganic() {
               <Share2 className="w-4 h-4 mb-1" />
               <span>Share</span>
             </button>
+ 
           </div>
         </div>
       </div>
@@ -389,7 +389,7 @@ export function NatureOrganic() {
               <QrCode className="w-5 h-5" /> QR Code for {profile.displayName}
             </DialogTitle>
           </DialogHeader>
-
+ 
           <div className="flex flex-col items-center space-y-4">
             <QRCodeSVG
               value={profileUrl}
@@ -414,7 +414,7 @@ export function NatureOrganic() {
 
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="sm" 
                   onClick={copyUrl}
                   style={{ color: primary }}
                 >
@@ -425,13 +425,13 @@ export function NatureOrganic() {
 
             <div className="flex gap-2 w-full">
               <Button
-                variant="outline"
+                variant="outline" 
                 style={{ borderColor: secondary, color: secondary }}
               >
                 <Download className="w-4 h-4 mr-2" /> Download
               </Button>
               
-              <Button
+              <Button 
                 onClick={() => setIsQRModalOpen(false)}
                 style={{ backgroundColor: primary, color: "white" }}
               >
@@ -443,4 +443,4 @@ export function NatureOrganic() {
       </Dialog>
     </div>
   );
-}
+} 

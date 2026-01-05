@@ -3,7 +3,7 @@ import { MapPin, Globe, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface ProfileHeaderProps {
-  profile: ProfileData;
+  profile: ProfileData; 
 }
 
 export function ProfileHeader({ profile }: ProfileHeaderProps) {
@@ -17,7 +17,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
             alt="Cover"
             className="w-full h-full object-cover"
           />
-
+ 
           <div className="absolute inset-0 bg-black/20" />
         </div>
       )}
@@ -40,7 +40,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
               <Badge
                 variant="secondary"
                 className="bg-green-100 text-green-700 border-green-200"
-              >
+              > 
                 <div className="w-2 h-2 bg-green-500 rounded-full mr-1" />
                 Active
               </Badge>
@@ -58,7 +58,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
             <p className="text-gray-600 text-lg leading-relaxed max-w-lg mx-auto">
               {profile.bio}
             </p>
-          )}
+          )} 
         </div>
 
         {/* Meta Info */}
@@ -69,7 +69,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
               {profile.location}
             </div>
           )}
-
+ 
           {profile.website && (
             <div className="flex items-center gap-1">
               <Globe className="w-4 h-4" />
@@ -83,7 +83,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
               </a>
             </div>
           )}
-
+ 
           <div className="flex items-center gap-1">
             <Eye className="w-4 h-4" />
             {profile.viewCount.toLocaleString()} views
@@ -91,5 +91,5 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

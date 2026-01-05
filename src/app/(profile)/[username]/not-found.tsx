@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/blocks/logo";
 import Link from "next/link";
-import { UserX, Home, Search } from "lucide-react";
+import { UserX, Home, Search } from "lucide-react"; 
 
 export default function ProfileNotFound() {
   return (
@@ -20,7 +20,7 @@ export default function ProfileNotFound() {
           <p className="text-gray-600 mb-6">
             The profile you&apos;re looking for doesn&apos;t exist or may have
             been removed.
-          </p>
+          </p> 
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -28,12 +28,12 @@ export default function ProfileNotFound() {
             <Button
               variant="outline"
               className="w-full sm:w-auto bg-transparent"
-            >
+            > 
               <Home className="w-4 h-4 mr-2" />
               Go Home
             </Button>
           </Link>
-
+ 
           <Link href="/templates">
             <Button className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
               <Search className="w-4 h-4 mr-2" />
@@ -43,5 +43,5 @@ export default function ProfileNotFound() {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

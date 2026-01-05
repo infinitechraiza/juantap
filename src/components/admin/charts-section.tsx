@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; 
 import {
   XAxis,
   YAxis,
@@ -33,7 +33,7 @@ export function ChartsSection() {
     <div className="space-y-6">
       <Card className="bg-gradient-to-br from-pink-200 via-pink-500 to-purple-500 border-none">
         <CardHeader>
-          <CardTitle className="text-white">User Growth</CardTitle>
+          <CardTitle className="text-white">User Growth</CardTitle> 
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
@@ -71,7 +71,7 @@ export function ChartsSection() {
 
       <Card className="bg-gradient-to-br from-pink-200 via-pink-500 to-purple-500 border-none">
         <CardHeader>
-          <CardTitle className="text-white">Template Distribution</CardTitle>
+          <CardTitle className="text-white">Template Distribution</CardTitle> 
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
@@ -83,19 +83,19 @@ export function ChartsSection() {
                 labelLine={false}
                 label={({ name, percent }) =>
                   `${name} ${(percent * 100).toFixed(0)}%`
-                }
+                } 
                 outerRadius={80}
                 dataKey="value"
               >
                 {templateData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} /> 
                 ))}
               </Pie>
               <Tooltip
                 contentStyle={{
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
                   border: 'none',
-                  borderRadius: '8px'
+                  borderRadius: '8px' 
                 }}
               />
             </PieChart>
@@ -114,4 +114,4 @@ export function ChartsSection() {
       </Card>
     </div>
   );
-}
+} 

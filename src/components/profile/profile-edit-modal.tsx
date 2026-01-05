@@ -41,7 +41,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
   const [activeTab, setActiveTab] = useState("basic");
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [hasChanges, setHasChanges] = useState(false);
+  const [hasChanges, setHasChanges] = useState(false); 
 
   // Static profile data
   const [profile, setProfile] = useState({
@@ -98,7 +98,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
     };
     setProfile((prev) => ({ ...prev, socialLinks: updatedSocialLinks }));
     setHasChanges(true);
-  };
+  }; 
 
   const addSocialLink = () => {
     const newLink = {
@@ -143,7 +143,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
     setHasChanges(false);
     setIsSaved(false);
     onClose();
-  };
+  }; 
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
@@ -156,7 +156,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                 <Badge
                   variant="secondary"
                   className="bg-yellow-100 text-yellow-700"
-                >
+                > 
                   Unsaved changes
                 </Badge>
               )}
@@ -164,7 +164,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                 <Badge
                   variant="secondary"
                   className="bg-green-100 text-green-700"
-                >
+                > 
                   <CheckCircle className="w-3 h-3 mr-1" />
                   Saved
                 </Badge>
@@ -195,7 +195,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
             value={activeTab}
             onValueChange={setActiveTab}
             className="w-full"
-          >
+          > 
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="basic">Basic Info</TabsTrigger>
               <TabsTrigger value="contact">Contact</TabsTrigger>
@@ -208,7 +208,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <User className="w-5 h-5" />
-                    {profile.avatar}
+                    {profile.avatar} 
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -234,7 +234,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       </Button>
                       <p className="text-sm text-gray-500">
                         JPG, PNG up to 5MB
-                      </p>
+                      </p> 
                     </div>
                   </div>
                 </CardContent>
@@ -254,7 +254,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.firstName}
                         onChange={(e) =>
                           handleInputChange("firstName", e.target.value)
-                        }
+                        } 
                         placeholder="Enter your first name"
                       />
                     </div>
@@ -265,7 +265,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.lastName}
                         onChange={(e) =>
                           handleInputChange("lastName", e.target.value)
-                        }
+                        } 
                         placeholder="Enter your last name"
                       />
                     </div>
@@ -278,7 +278,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       value={profile.displayName}
                       onChange={(e) =>
                         handleInputChange("displayName", e.target.value)
-                      }
+                      } 
                       placeholder="How your name appears on your profile"
                     />
                   </div>
@@ -294,7 +294,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.username}
                         onChange={(e) =>
                           handleInputChange("username", e.target.value)
-                        }
+                        } 
                         placeholder="username"
                         className="rounded-l-none"
                       />
@@ -333,7 +333,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       <Label
                         htmlFor="email"
                         className="flex items-center gap-2"
-                      >
+                      > 
                         <Mail className="w-4 h-4" />
                         Email
                       </Label>
@@ -343,7 +343,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.email}
                         onChange={(e) =>
                           handleInputChange("email", e.target.value)
-                        }
+                        } 
                         placeholder="your@email.com"
                       />
                     </div>
@@ -351,7 +351,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       <Label
                         htmlFor="phone"
                         className="flex items-center gap-2"
-                      >
+                      > 
                         <Phone className="w-4 h-4" />
                         Phone
                       </Label>
@@ -360,7 +360,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.phone}
                         onChange={(e) =>
                           handleInputChange("phone", e.target.value)
-                        }
+                        } 
                         placeholder="+1 (555) 123-4567"
                       />
                     </div>
@@ -371,7 +371,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       <Label
                         htmlFor="website"
                         className="flex items-center gap-2"
-                      >
+                      > 
                         <Globe className="w-4 h-4" />
                         Website
                       </Label>
@@ -380,7 +380,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.website}
                         onChange={(e) =>
                           handleInputChange("website", e.target.value)
-                        }
+                        } 
                         placeholder="https://yourwebsite.com"
                       />
                     </div>
@@ -388,7 +388,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       <Label
                         htmlFor="location"
                         className="flex items-center gap-2"
-                      >
+                      > 
                         <MapPin className="w-4 h-4" />
                         Location
                       </Label>
@@ -397,7 +397,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         value={profile.location}
                         onChange={(e) =>
                           handleInputChange("location", e.target.value)
-                        }
+                        } 
                         placeholder="City, Country"
                       />
                     </div>
@@ -427,7 +427,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         <div className="flex items-center gap-2">
                           <Badge
                             variant={link.isVisible ? "default" : "secondary"}
-                          >
+                          > 
                             {link.isVisible ? "Visible" : "Hidden"}
                           </Badge>
                         </div>
@@ -447,7 +447,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                               <Eye className="w-4 h-4" />
                             ) : (
                               <EyeOff className="w-4 h-4" />
-                            )}
+                            )} 
                           </Button>
                           <Button
                             variant="ghost"
@@ -471,7 +471,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                                 "platform",
                                 e.target.value
                               )
-                            }
+                            } 
                             placeholder="Instagram"
                           />
                         </div>
@@ -485,7 +485,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                                 "url",
                                 e.target.value
                               )
-                            }
+                            } 
                             placeholder="https://instagram.com/username"
                           />
                         </div>
@@ -499,7 +499,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                                 "username",
                                 e.target.value
                               )
-                            }
+                            } 
                             placeholder="@username"
                           />
                         </div>
@@ -512,7 +512,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                       <p>No social links added yet.</p>
                       <p className="text-sm">
                         Click "Add Link" to get started.
-                      </p>
+                      </p> 
                     </div>
                   )}
                 </CardContent>
@@ -532,7 +532,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
               variant="outline"
               onClick={handleClose}
               className="bg-transparent"
-            >
+            > 
               Cancel
             </Button>
             <Button
@@ -556,5 +556,5 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
         </div>
       </DialogContent>
     </Dialog>
-  );
+  ); 
 }

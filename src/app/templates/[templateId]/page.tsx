@@ -17,19 +17,19 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
   // 🔑 fetch user (requires valid token)
   const user = await getCurrentUser();
 
-  const { previewComponent: PreviewComponent, ...templateData } = template;
+  const { previewComponent: PreviewComponent, ...templateData } = template; 
 
   return (
     <>
       <header className="w-full bg-gray-50 px-6 py-4 shadow-sm">
-        <TemplatePreviewHeader template={templateData} user={user} />
+        <TemplatePreviewHeader template={templateData} user={user} /> 
       </header>
 
       <div className="min-h-screen bg-gray-50 flex gap-6 p-6">
         <main className="flex-1">
           <div className="my-6">{PreviewComponent && <PreviewComponent />}</div>
           <div className="container mx-auto px-4 py-8">
-            <TemplatePreviewContent template={templateData} user={user} />
+            <TemplatePreviewContent template={templateData} user={user} /> 
           </div>
         </main>
 
@@ -38,5 +38,5 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
         </div>
       </div>
     </>
-  );
+  ); 
 }

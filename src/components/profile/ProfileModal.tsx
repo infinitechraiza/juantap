@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react"; 
 import {
   Dialog,
   DialogContent,
@@ -16,7 +16,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Upload } from "lucide-react";
 
 function ProfileModal({ open, onClose, refreshUser }: any) {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<any>(null); 
   const [form, setForm] = useState({
     firstname: "",
     lastname: "",
@@ -51,13 +51,18 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
     if (!open) return;
 
     const token = localStorage.getItem("token");
-    if (!token) return;
+    if (!token) return; 
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/user-profile`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => res.json())
-      .then((data) => {
+    (async () => {
+      try {
+        const { fetchJson } = await import("@/lib/fetchJson");
+        const data = await fetchJson(`${process.env.NEXT_PUBLIC_API_URL}/user-profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }, true);
+        if (!data) {
+          setUser(null);
+          return;
+        }
         setUser(data);
         const accounts = data.payment_accounts || {};
         setForm({
@@ -78,8 +83,10 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
         });
         setProfileImage(data.avatar_url || null);
         setPreviewURL(null);
-      })
-      .catch((err) => console.error(err));
+      } catch (err) {
+        console.error(err);
+      }
+    })();
   }, [open]);
 
   const handleChange = (
@@ -102,7 +109,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
         fd.append(`socialLinks[${idx}][platform]`, link.platform);
         fd.append(`socialLinks[${idx}][url]`, link.url);
       });
-      if (avatarFile) fd.append("avatar", avatarFile);
+      if (avatarFile) fd.append("avatar", avatarFile); 
 
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/profile`, {
         method: "POST",
@@ -125,7 +132,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
     }
   };
 
-  if (!user) return null; // wait for user data
+  if (!user) return null; // wait for user data 
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -145,7 +152,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
               variant="outline"
               size="sm"
               onClick={() => avatarInputRef.current?.click()}
-            >
+            > 
               <Upload className="w-4 h-4 mr-2" />
               Upload Avatar
             </Button>
@@ -158,7 +165,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
                 const file = e.target.files?.[0];
                 if (!file) return;
                 setAvatarFile(file);
-                setPreviewURL(URL.createObjectURL(file));
+                setPreviewURL(URL.createObjectURL(file)); 
               }}
             />
           </div>
@@ -207,7 +214,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
               value={form.email}
               onChange={handleChange}
               disabled
-            />
+            /> 
           </div>
           <div>
             <Label>Phone</Label>
@@ -219,7 +226,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
               name="location"
               value={form.location}
               onChange={handleChange}
-            />
+            /> 
           </div>
 
           {/* Payment Accounts */}
@@ -240,7 +247,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
                   name="paymaya"
                   value={form.paymaya}
                   onChange={handleChange}
-                />
+                /> 
               </div>
               <div>
                 <Label>BPI</Label>
@@ -257,7 +264,7 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
             Cancel
-          </Button>
+          </Button> 
           <Button onClick={handleSave} disabled={loading}>
             {loading ? "Saving..." : "Save"}
           </Button>
@@ -267,4 +274,4 @@ function ProfileModal({ open, onClose, refreshUser }: any) {
   );
 }
 
-export default ProfileModal;
+export default ProfileModal; 

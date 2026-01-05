@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
         hostname: "juantap.info",
         pathname: "/defaults/**",
       },
+      // Allow local API images during development
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "8000",
+        pathname: "/avatars/**",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "8000",
+        pathname: "/defaults/**",
+      },
     ],
   },
 };

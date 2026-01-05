@@ -15,7 +15,7 @@ export function ProfileActions({ profile }: ProfileActionsProps) {
   const [isLiked, setIsLiked] = useState(false);
 
   const handleShare = async () => {
-    const url = `${window.location.origin}/profile/${profile.username}`;
+    const url = `${window.location.origin}/profile/${profile.username}`; 
 
     if (navigator.share) {
       try {
@@ -32,7 +32,7 @@ export function ProfileActions({ profile }: ProfileActionsProps) {
       await navigator.clipboard.writeText(url);
       alert("Profile link copied to clipboard!");
     }
-  };
+  }; 
 
   const handleSaveContact = () => {
     // Create vCard data
@@ -51,7 +51,7 @@ export function ProfileActions({ profile }: ProfileActionsProps) {
     link.download = `${profile.username}.vcf`;
     link.click();
     window.URL.revokeObjectURL(url);
-  };
+  }; 
 
   return (
     <>
@@ -103,5 +103,5 @@ export function ProfileActions({ profile }: ProfileActionsProps) {
         profile={profile}
       />
     </>
-  );
+  ); 
 }

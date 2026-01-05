@@ -1,5 +1,5 @@
 // lib/axios.ts
-import axios from "axios";
+import axios from "axios"; 
 
 const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -16,4 +16,4 @@ instance.interceptors.request.use((config) => {
   return config;
 });
 
-export default instance;
+export default instance; 

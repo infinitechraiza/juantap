@@ -35,5 +35,5 @@ export interface PricingPlan {
   buttonClass: string;
   badge?: string;
   borderClass?: string;
-  iconColor?: string;
+  iconColor?: string; 
 }

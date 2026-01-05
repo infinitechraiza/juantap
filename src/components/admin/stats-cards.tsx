@@ -18,7 +18,7 @@ export function StatsCards() {
         setTotalTemplates("N/A");
         setRevenue("N/A");
         setPendingPayments("N/A");
-        return;
+        return; 
       }
 
       try {
@@ -87,20 +87,20 @@ export function StatsCards() {
     }
 
     fetchStats();
-  }, []);
+  }, []); 
 
   const stats = [
     {
       title: "Total Users",
       value: totalUsers,
       icon: Users,
-      bgColor: "from-violet-500 to-violet-900",
+      bgColor: "from-violet-500 to-violet-900", 
     },
     {
       title: "Total Templates",
       value: totalTemplates,
       icon: FileText,
-      bgColor: "from-blue-500 to-blue-900",
+      bgColor: "from-blue-500 to-blue-900", 
     },
     {
       title: "Revenue",
@@ -147,5 +147,5 @@ export function StatsCards() {
         );
       })}
     </div>
-  );
+  ); 
 }

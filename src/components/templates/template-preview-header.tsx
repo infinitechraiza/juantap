@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter, useParams } from "next/navigation"; 
 import type { Template } from "@/lib/template-data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,11 +31,11 @@ export function TemplatePreviewHeader({
     console.log("user admin ", user.is_admin);
 
     if (!user.is_admin) {
-      router.push(`/templates/template-by-id/${params.slug}`);
+      router.push(`/template-by-id/${params.slug}`);
     } else {
       router.push("/admin/");
     }
-  }, [router]);
+  }, [router]); 
   return (
     <header className="bg-white border-b sticky top-0 z-20">
       <div className="container mx-auto px-4 py-4">
@@ -54,7 +54,7 @@ export function TemplatePreviewHeader({
               </h1>
               <div className="flex flex-wrap gap-2">
                 {isPremium && (
-                  <Badge className="text-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0">
+                  <Badge className="text-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0"> 
                     <Crown className="w-3 h-3 mr-1" />
                     Premium
                   </Badge>
@@ -63,7 +63,7 @@ export function TemplatePreviewHeader({
                   <Badge
                     variant="secondary"
                     className="text-2xl bg-green-100 text-green-700 border-green-200"
-                  >
+                  > 
                     <Sparkles className="w-3 h-3 mr-1" />
                     New
                   </Badge>
@@ -72,7 +72,7 @@ export function TemplatePreviewHeader({
                   <Badge
                     variant="secondary"
                     className="text-2xl bg-yellow-100 text-yellow-700 border-yellow-200"
-                  >
+                  > 
                     <Star className="w-3 h-3 mr-1" />
                     Popular
                   </Badge>
@@ -92,7 +92,7 @@ export function TemplatePreviewHeader({
                     </span>
                     <span className="text-lg text-gray-500 line-through">
                       ₱{template.originalPrice}
-                    </span>
+                    </span> 
                     <Badge variant="destructive" className="bg-red-500">
                       -{template.discount}%
                     </Badge>
@@ -100,7 +100,7 @@ export function TemplatePreviewHeader({
                 ) : (
                   <span className="text-2xl font-bold text-gray-900">
                     ₱{template.price}
-                  </span>
+                  </span> 
                 )}
               </div>
             ) : (
@@ -111,4 +111,4 @@ export function TemplatePreviewHeader({
       </div>
     </header>
   );
-}
+} 

@@ -20,7 +20,7 @@ interface LoginFormData {
 interface FormErrors {
   email?: string;
   password?: string;
-  general?: string;
+  general?: string; 
 }
 
 export function LoginForm() {
@@ -112,7 +112,7 @@ export function LoginForm() {
         if (errors[field]) {
           setErrors((prev) => ({ ...prev, [field]: undefined }));
         }
-      };
+      }; 
 
   return (
     <Card className="shadow-xl border-0">
@@ -121,7 +121,7 @@ export function LoginForm() {
           {errors.general && (
             <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
               {errors.general}
-            </div>
+            </div> 
           )}
 
           {/* Email input */}
@@ -142,7 +142,7 @@ export function LoginForm() {
             </div>
             {errors.email && (
               <p className="text-sm text-red-600">{errors.email}</p>
-            )}
+            )} 
           </div>
 
           {/* Password input */}
@@ -157,7 +157,7 @@ export function LoginForm() {
                 value={formData.password}
                 onChange={handleInputChange("password")}
                 className={`pl-10 pr-10 ${errors.password ? "border-red-500 focus:border-red-500" : ""
-                  }`}
+                  }`} 
                 disabled={isLoading}
               />
               <button
@@ -175,7 +175,7 @@ export function LoginForm() {
             </div>
             {errors.password && (
               <p className="text-sm text-red-600">{errors.password}</p>
-            )}
+            )} 
           </div>
 
           {/* Remember and forgot */}
@@ -193,7 +193,7 @@ export function LoginForm() {
             <Link
               href="/forgot-password"
               className="text-sm text-blue-600 hover:text-blue-500"
-            >
+            > 
               Forgot password?
             </Link>
           </div>
@@ -216,5 +216,5 @@ export function LoginForm() {
         </form>
       </CardContent>
     </Card>
-  );
+  ); 
 }

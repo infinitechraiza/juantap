@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -71,13 +72,13 @@ export function NeonCyber() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
   const imageUrl = process.env.NEXT_PUBLIC_IMAGE_URL || "";
   const frontendUrl =
-    process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000"; 
 
   const profileUrl = profile?.username
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -87,7 +88,7 @@ export function NeonCyber() {
     github: <Github size={14} />,
     youtube: <Youtube size={14} />,
     tiktok: <Music size={14} />,
-  };
+  }; 
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -107,7 +108,7 @@ export function NeonCyber() {
         const res = await fetch(endpoint, { headers });
         if (!res.ok) throw new Error("Failed to fetch profile");
 
-        const data = await res.json();
+        const data: any = await fetchJson(endpoint, { headers }, false);
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -116,7 +117,7 @@ export function NeonCyber() {
           coverImage:
             data.profile?.background_type === "image"
               ? `${baseUrl}${data.profile?.background_value}`
-              : undefined,
+              : undefined, 
           avatar: data.profile_image || undefined,
           website: data.profile?.website,
           phone: data.profile?.phone,
@@ -139,7 +140,7 @@ export function NeonCyber() {
     };
 
     fetchProfile();
-  }, [username, baseUrl]);
+  }, [username, baseUrl]); 
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -183,7 +184,7 @@ export function NeonCyber() {
     <div
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
-      }`}
+      }`} 
       style={{
         background: `radial-gradient(circle at center, ${primary}15, ${secondary}15, ${bg})`,
         color: text,
@@ -204,7 +205,7 @@ export function NeonCyber() {
           style={{
             background: profile?.coverImage
               ? `url(${profile.coverImage}) center/cover`
-              : `linear-gradient(45deg, ${primary}, ${secondary})`,
+              : `linear-gradient(45deg, ${primary}, ${secondary})`, 
           }}
         >
           {!profile?.coverImage && (
@@ -232,7 +233,7 @@ export function NeonCyber() {
                 src={`${imageUrl}/storage/${profile.avatar}`}
                 alt={profile.displayName || "Avatar"}
                 className="w-full h-full object-cover"
-              />
+              /> 
             ) : (
               <User className="w-12 h-12 text-white/70" />
             )}
@@ -258,7 +259,7 @@ export function NeonCyber() {
           >
             {profile?.displayName || "Display Name"}
           </h1>
-
+ 
           {profile?.location && (
             <p className="flex items-center gap-1 text-xs text-white/70 mt-1">
               <MapPin size={12} style={{ color: secondary }} />
@@ -270,7 +271,7 @@ export function NeonCyber() {
             <p className="mt-2 text-xs text-white/60 text-center leading-snug">
               {profile.bio}
             </p>
-          )}
+          )} 
         </div>
 
         {/* Contact Section */}
@@ -284,7 +285,7 @@ export function NeonCyber() {
               <h3
                 className="text-xs font-bold uppercase tracking-widest"
                 style={{ color: primary }}
-              >
+              > 
                 CONTACT
               </h3>
 
@@ -300,7 +301,7 @@ export function NeonCyber() {
                     <Mail size={14} style={{ color: primary }} />
                     <span className="text-white/90">{profile.email}</span>
                   </div>
-
+ 
                   <button
                     className="text-white/50 hover:text-white transition"
                     onClick={() => copyToClipboard(profile.email!)}
@@ -323,7 +324,7 @@ export function NeonCyber() {
                     <Phone size={14} style={{ color: secondary }} />
                     <span className="text-white/90">{profile.phone}</span>
                   </div>
-
+ 
                   <button
                     className="text-white/50 hover:text-white transition"
                     onClick={() => copyToClipboard(profile.phone!)}
@@ -348,7 +349,7 @@ export function NeonCyber() {
                       profile.website.startsWith("http")
                         ? profile.website
                         : `https://${profile.website}`
-                    }
+                    } 
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:underline text-white/90 hover:text-white transition"
@@ -372,7 +373,7 @@ export function NeonCyber() {
               <h3
                 className="text-xs font-bold uppercase tracking-widest mb-3"
                 style={{ color: secondary }}
-              >
+              > 
                 NETWORK
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -385,7 +386,7 @@ export function NeonCyber() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
                     return (
                       <a
                         key={link.id}
@@ -402,7 +403,7 @@ export function NeonCyber() {
                         {icon}
                         {link.username}
                       </a>
-                    );
+                    ); 
                   })}
               </div>
             </div>
@@ -429,7 +430,7 @@ export function NeonCyber() {
               <QrCode className="w-4 h-4 mb-1" />
               <span>QR</span>
             </button>
-
+ 
             <button
               onClick={handleShare}
               className="flex flex-col items-center text-xs hover:opacity-70 transition"
@@ -513,7 +514,7 @@ export function NeonCyber() {
                 <code className="text-sm truncate flex-1 mr-3">
                   {profileUrl}
                 </code>
-
+ 
                 <Button
                   variant="ghost"
                   size="sm"
@@ -546,7 +547,7 @@ export function NeonCyber() {
                 <Download className="w-5 h-5 mr-2" />
                 DOWNLOAD
               </Button>
-
+ 
               <Button
                 onClick={() => setIsQRModalOpen(false)}
                 className="flex-1 font-bold tracking-wider"
@@ -564,5 +565,5 @@ export function NeonCyber() {
         </DialogContent>
       </Dialog>
     </div>
-  );
+  ); 
 }

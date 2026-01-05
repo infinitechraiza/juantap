@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import api from "@/lib/axios";
 import { Button } from "@/components/ui/button";
-import { QRCodeCanvas } from "qrcode.react";
+import { QRCodeCanvas } from "qrcode.react"; 
 import {
   Facebook,
   Instagram,
@@ -36,7 +36,7 @@ interface UserData {
 }
 
 export function ProfilePreview() {
-  const [user, setUser] = useState<UserData | null>(null);
+  const [user, setUser] = useState<UserData | null>(null); 
 
   const socialIconMap: Record<string, JSX.Element> = {
     facebook: <Facebook size={14} />,
@@ -69,7 +69,7 @@ export function ProfilePreview() {
   }
 
   const visibleLinks =
-    user.profile?.socialLinks?.filter((link) => link.isVisible) || [];
+    user.profile?.socialLinks?.filter((link) => link.isVisible) || []; 
 
   return (
     <div className="relative">
@@ -78,7 +78,7 @@ export function ProfilePreview() {
         <div className="flex items-center space-x-3 mb-6">
           <div className="w-16 h-16 rounded-full border flex items-center justify-center bg-gray-100">
             <User size={32} className="text-gray-500" />
-          </div>
+          </div> 
           <div>
             <h3 className="font-semibold text-lg">{user.name}</h3>
             <p className="text-gray-500">{user.email}</p>
@@ -90,7 +90,7 @@ export function ProfilePreview() {
           <div className="grid grid-cols-3 gap-3 mb-6">
             {visibleLinks.map((link) => {
               const key = link.platform?.toLowerCase() || "";
-              const icon = socialIconMap[key] || <Globe size={14} />;
+              const icon = socialIconMap[key] || <Globe size={14} />; 
               return (
                 <Button
                   key={link.id}
@@ -102,7 +102,7 @@ export function ProfilePreview() {
                   {icon}
                   {link.platform}
                 </Button>
-              );
+              ); 
             })}
           </div>
         )}
@@ -116,5 +116,5 @@ export function ProfilePreview() {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

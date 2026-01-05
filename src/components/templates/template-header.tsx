@@ -24,7 +24,7 @@ export function TemplateHeader() {
       router.push("/admin/");
     }
   }, [router]);
-
+ 
   return (
     <section className="relative py-24 px-6 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white overflow-hidden">
       {/* Floating particles (reused from Hero) */}
@@ -51,14 +51,14 @@ export function TemplateHeader() {
 
         <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent drop-shadow-2xl animate-pulse">
           Stand Out with
-          <br />
+          <br /> 
           Premium Designs
         </h1>
 
         <p className="text-xl md:text-2xl text-purple-100/90 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
           Choose from our collection of professionally designed templates. From
           minimalist to bold, find the perfect style that represents your unique
-          personality and brand.
+          personality and brand. 
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 text-sm">
@@ -66,7 +66,7 @@ export function TemplateHeader() {
             <Crown className="w-4 h-4 text-yellow-400" />
             <span>Premium Quality</span>
           </div>
-
+ 
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-white">
             <Sparkles className="w-4 h-4 text-purple-300" />
             <span>Unique Designs</span>
@@ -74,5 +74,5 @@ export function TemplateHeader() {
         </div>
       </div>
     </section>
-  );
+  ); 
 }

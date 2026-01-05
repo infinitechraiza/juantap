@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -25,11 +26,12 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
 
+ 
 interface SocialLink {
   id: string;
   username: string;
@@ -76,7 +78,7 @@ export function GradientModern() {
     ? `${frontendUrl}/${profile.displayName}`
     : frontendUrl;
 
-  const pathname = usePathname();
+  const pathname = usePathname(); 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -106,7 +108,7 @@ export function GradientModern() {
         const res = await fetch(endpoint, { headers });
         if (!res.ok) throw new Error("Failed to fetch profile");
 
-        const data = await res.json();
+        const data: any = await fetchJson(endpoint, { headers }, false);
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -190,7 +192,7 @@ export function GradientModern() {
       }}
     >
       {/* Card Container */}
-      <div className="w-full max-w-xs bg-white/10 backdrop-blur-lg shadow-xl rounded-2xl overflow-hidden border border-white/20 transition hover:shadow-2xl hover:-translate-y-1 duration-300">
+      <div className="w-full max-w-xs bg-white/10 backdrop-blur-lg shadow-xl rounded-2xl overflow-hidden border border-white/20 transition hover:shadow-2xl hover:-translate-y-1 duration-300"> 
         {/* Cover Image */}
         <div className="h-28 w-full">
           {profile.coverImage ? (
@@ -203,7 +205,7 @@ export function GradientModern() {
             <div
               className="w-full h-full"
               style={{
-                background: `linear-gradient(to right, ${gradientFrom}, ${gradientTo})`,
+                background: `linear-gradient(to right, ${gradientFrom}, ${gradientTo})`, 
               }}
             />
           )}
@@ -227,14 +229,14 @@ export function GradientModern() {
           <h1 className="mt-4 text-lg font-semibold text-white">
             {profile.displayName || "Display Name"}
           </h1>
-
+ 
           {profile.location && (
             <div className="flex items-center gap-1 mt-1">
               <MapPin size={12} className="text-white/80" />
               <p className="text-xs text-white/80">{profile.location}</p>
             </div>
           )}
-
+ 
           {profile.bio && (
             <p className="mt-2 text-xs text-white/80 text-center leading-snug">
               {profile.bio}
@@ -257,7 +259,7 @@ export function GradientModern() {
                   {profile.website}
                 </a>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.website!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -272,7 +274,7 @@ export function GradientModern() {
                 <Mail size={14} />
                 <span className="truncate">{profile.email}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.email!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -287,7 +289,7 @@ export function GradientModern() {
                 <Phone size={14} />
                 <span>{profile.phone}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.phone!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -316,7 +318,7 @@ export function GradientModern() {
 
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
 
                     return (
                       <a
@@ -345,7 +347,7 @@ export function GradientModern() {
             <QrCode className="w-4 h-4 mb-1" />
             QR Code
           </button>
-          
+           
           <button
             onClick={handleShare}
             className="flex flex-col items-center text-xs text-white/80 hover:text-white transition"
@@ -394,4 +396,4 @@ export function GradientModern() {
       </Dialog>
     </div>
   );
-}
+} 

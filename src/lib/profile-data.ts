@@ -26,7 +26,7 @@ export interface ProfileData {
     textColor: string;
     accentColor: string;
     fontFamily: string;
-  };
+  }; 
 }
 
 // Mock data - replace with actual database calls
@@ -202,12 +202,12 @@ export async function getPublicProfile(
   // Increment view count (in real app, this would be a separate API call)
   profile.viewCount += 1;
 
-  return profile;
+  return profile; 
 }
 
 export async function getAllPublicProfiles(): Promise<ProfileData[]> {
   // Simulate API delay
   await new Promise((resolve) => setTimeout(resolve, 100));
 
-  return Object.values(mockProfiles).filter((profile) => profile.isActive);
+  return Object.values(mockProfiles).filter((profile) => profile.isActive); 
 }

@@ -55,7 +55,7 @@ interface TemplateData {
   downloads: number;
   socialStyle: "default" | "circles" | "fullblock";
   connectStyle: "grid" | "list" | "compact";
-}
+} 
 
 const defaultTemplate: TemplateData = {
   id: "",
@@ -67,14 +67,14 @@ const defaultTemplate: TemplateData = {
   is_premium: false,
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
-  category: "free", // must be "free" or "premium"
+  category: "free", // must be "free" or "premium" 
   price: 0,
   original_price: 0,
   discount: 0,
   features: [],
   colors: { primary: "", secondary: "", accent: "", background: "", text: "" },
   fonts: { heading: "", body: "" },
-  layout: "minimal", // must be one of the allowed values
+  layout: "minimal", // must be one of the allowed values 
   tags: [],
   is_popular: false,
   is_new: false,
@@ -103,13 +103,13 @@ export default function AddTemplatePage() {
   const updateTemplate = <K extends keyof TemplateData>(
     field: K,
     value: TemplateData[K]
-  ) => {
+  ) => { 
     setTemplate((prev) => ({
       ...prev,
       [field]: value,
       updated_at: new Date().toISOString(),
     }));
-  };
+  }; 
 
   const updateColors = (colorKey: string, value: string) => {
     setTemplate((prev) => ({
@@ -117,7 +117,7 @@ export default function AddTemplatePage() {
       colors: { ...prev.colors, [colorKey]: value },
       updated_at: new Date().toISOString(),
     }));
-  };
+  }; 
 
   const updateFonts = (fontKey: string, value: string) => {
     setTemplate((prev) => ({
@@ -125,7 +125,7 @@ export default function AddTemplatePage() {
       fonts: { ...prev.fonts, [fontKey]: value },
       updated_at: new Date().toISOString(),
     }));
-  };
+  }; 
 
   const addFeature = () => {
     if (newFeature.trim()) {
@@ -135,14 +135,14 @@ export default function AddTemplatePage() {
       }));
       setNewFeature("");
     }
-  };
+  }; 
 
   const removeFeature = (index: number) => {
     setTemplate((prev) => ({
       ...prev,
       features: prev.features.filter((_, i) => i !== index),
     }));
-  };
+  }; 
 
   const addTag = () => {
     if (newTag.trim()) {
@@ -152,14 +152,14 @@ export default function AddTemplatePage() {
       }));
       setNewTag("");
     }
-  };
+  }; 
 
   const removeTag = (index: number) => {
     setTemplate((prev) => ({
       ...prev,
       tags: prev.tags.filter((_, i) => i !== index),
     }));
-  };
+  }; 
 
   const generateSlug = (name: string) => {
     return name
@@ -187,7 +187,7 @@ export default function AddTemplatePage() {
 
     try {
       const slug = template.slug || generateSlug(template.name);
-      const now = new Date().toISOString();
+      const now = new Date().toISOString(); 
 
       const payload: TemplatePayload = {
         ...template,
@@ -213,7 +213,7 @@ export default function AddTemplatePage() {
         }
       );
 
-      console.log("[v2] Backend response:", response.data);
+      console.log("[v2] Backend response:", response.data); 
 
       setTemplate({
         ...defaultTemplate,
@@ -256,7 +256,7 @@ export default function AddTemplatePage() {
     } finally {
       setSaving(false);
     }
-  };
+  }; 
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
@@ -271,7 +271,7 @@ export default function AddTemplatePage() {
           <h1 className="text-3xl font-bold text-gray-900">Add New Template</h1>
           <p className="text-gray-600 mt-2">
             Create and customize a new business card template
-          </p>
+          </p> 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -378,7 +378,7 @@ export default function AddTemplatePage() {
                             (original * (template.discount || 0)) / 100;
                           updateTemplate("price", calculated);
                         }}
-                        placeholder="399"
+                        placeholder="399" 
                       />
                     </div>
                     <div>
@@ -393,7 +393,7 @@ export default function AddTemplatePage() {
                           const calculated =
                             (template.original_price || 0) -
                             ((template.original_price || 0) * discount) / 100;
-                          updateTemplate("price", calculated);
+                          updateTemplate("price", calculated); 
                         }}
                         placeholder="0"
                       />
@@ -416,7 +416,7 @@ export default function AddTemplatePage() {
                       value={template.socialStyle}
                       onValueChange={(value) =>
                         updateTemplate("socialStyle", value)
-                      }
+                      } 
                     >
                       <SelectTrigger>
                         <SelectValue />
@@ -436,14 +436,14 @@ export default function AddTemplatePage() {
                       onValueChange={(value) =>
                         updateTemplate("connectStyle", value)
                       }
-                    >
+                    > 
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="grid">Grid</SelectItem>
                         <SelectItem value="list">List</SelectItem>
-                        <SelectItem value="compact">Compact</SelectItem>
+                        <SelectItem value="compact">Compact</SelectItem> 
                       </SelectContent>
                     </Select>
                   </div>
@@ -554,7 +554,7 @@ export default function AddTemplatePage() {
                         placeholder="#111827"
                       />
                     </div>
-                  </div>
+                  </div> 
                 </div>
               </CardContent>
             </Card>
@@ -571,7 +571,7 @@ export default function AddTemplatePage() {
                     <Select
                       value={template.fonts.heading}
                       onValueChange={(value) => updateFonts("heading", value)}
-                    >
+                    > 
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -584,7 +584,7 @@ export default function AddTemplatePage() {
                         </SelectItem>
                         <SelectItem value="Merriweather">
                           Merriweather
-                        </SelectItem>
+                        </SelectItem> 
                       </SelectContent>
                     </Select>
                   </div>
@@ -593,7 +593,7 @@ export default function AddTemplatePage() {
                     <Select
                       value={template.fonts.body}
                       onValueChange={(value) => updateFonts("body", value)}
-                    >
+                    > 
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -603,7 +603,7 @@ export default function AddTemplatePage() {
                         <SelectItem value="Lato">Lato</SelectItem>
                         <SelectItem value="Source Sans Pro">
                           Source Sans Pro
-                        </SelectItem>
+                        </SelectItem> 
                         <SelectItem value="Nunito">Nunito</SelectItem>
                       </SelectContent>
                     </Select>
@@ -634,7 +634,7 @@ export default function AddTemplatePage() {
                       variant="secondary"
                       className="cursor-pointer"
                       onClick={() => removeFeature(index)}
-                    >
+                    > 
                       {feature} ×
                     </Badge>
                   ))}
@@ -664,7 +664,7 @@ export default function AddTemplatePage() {
                       variant="outline"
                       className="cursor-pointer"
                       onClick={() => removeTag(index)}
-                    >
+                    > 
                       {tag} ×
                     </Badge>
                   ))}
@@ -684,7 +684,7 @@ export default function AddTemplatePage() {
                     checked={template.is_popular}
                     onCheckedChange={(checked) =>
                       updateTemplate("is_popular", checked)
-                    }
+                    } 
                   />
                   <Label htmlFor="is_popular">Mark as Popular</Label>
                 </div>
@@ -695,7 +695,7 @@ export default function AddTemplatePage() {
                     onCheckedChange={(checked) =>
                       updateTemplate("is_new", checked)
                     }
-                  />
+                  /> 
                   <Label htmlFor="is_new">Mark as New</Label>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -704,7 +704,7 @@ export default function AddTemplatePage() {
                     checked={template.is_premium}
                     onCheckedChange={(checked) => {
                       updateTemplate("is_premium", checked);
-                      updateTemplate("category", checked ? "premium" : "free");
+                      updateTemplate("category", checked ? "premium" : "free"); 
                     }}
                   />
                   <Label htmlFor="is_premium">Premium Template</Label>
@@ -741,7 +741,7 @@ export default function AddTemplatePage() {
                 <div className="space-y-2 text-sm">
                   <div>
                     <strong>Name:</strong>{" "}
-                    {template.name || "Untitled Template"}
+                    {template.name || "Untitled Template"} 
                   </div>
                   <div>
                     <strong>Category:</strong> {template.category}
@@ -757,7 +757,7 @@ export default function AddTemplatePage() {
                   </div>
                   <div>
                     <strong>Premium:</strong>{" "}
-                    {template.is_premium ? "Yes" : "No"}
+                    {template.is_premium ? "Yes" : "No"} 
                   </div>
                   {template.category === "premium" && (
                     <div>
@@ -774,5 +774,5 @@ export default function AddTemplatePage() {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

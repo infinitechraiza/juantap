@@ -52,14 +52,22 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return ( <tr data-slot="table-row"
+function TableRow({ className, children, ...props }: React.ComponentProps<"tr"> & { children?: React.ReactNode }) {
+  const filteredChildren = React.Children.toArray(children).filter(
+    (c) => !(typeof c === "string" && c.trim() === "")
+  )
+
+  return (
+    <tr
+      data-slot="table-row"
       className={cn(
         "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors",
         className
       )}
       {...props}
-    />
+    >
+      {filteredChildren}
+    </tr>
   )
 }
 

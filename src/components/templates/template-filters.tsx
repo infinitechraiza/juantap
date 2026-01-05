@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input"; 
 import { Search } from "lucide-react";
 
 interface TemplateFiltersProps {
@@ -16,7 +16,7 @@ export function TemplateFilters({
   searchQuery,
   setSearchQuery,
 }: TemplateFiltersProps) {
-  const pathname = usePathname();
+  const pathname = usePathname(); 
 
   return (
     <div className="mb-12">
@@ -29,7 +29,7 @@ export function TemplateFilters({
               Back
             </Button>
           </Link>
-
+ 
           <div>
             <h1 className="text-3xl font-bold text-gray-900">My Templates</h1>
             <p className="text-gray-600">
@@ -52,6 +52,6 @@ export function TemplateFilters({
           />
         </div>
       </div>
-    </div>
+    </div> 
   );
 }

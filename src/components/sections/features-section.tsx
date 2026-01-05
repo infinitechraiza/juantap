@@ -6,7 +6,7 @@ import {
   Smartphone,
   Users,
   Crown,
-} from "lucide-react";
+} from "lucide-react"; 
 
 const features = [
   {
@@ -20,14 +20,14 @@ const features = [
     icon: Palette,
     title: "Choose Design Templates",
     description:
-      "Choose from beautiful templates and customize colors, fonts, backgrounds to match your brand.",
+      "Choose from beautiful templates and customize colors, fonts, backgrounds to match your brand.", 
     color: "purple",
   },
   {
     icon: Share2,
     title: "Social Media Integration",
     description:
-      "Connect all your social platforms - Instagram, LinkedIn, TikTok, WhatsApp, and more in one place.",
+      "Connect all your social platforms - Instagram, LinkedIn, TikTok, WhatsApp, and more in one place.", 
     color: "green",
   },
   {
@@ -41,7 +41,7 @@ const features = [
     icon: Users,
     title: "Analytics & Insights",
     description:
-      "Track profile views, link clicks, and engagement to understand your digital presence impact.",
+      "Track profile views, link clicks, and engagement to understand your digital presence impact.", 
     color: "pink",
   },
   {
@@ -51,7 +51,7 @@ const features = [
       "Unlock exclusive premium designs and advanced customization options for a unique look.",
     color: "indigo",
   },
-] as const;
+] as const; 
 
 export function FeaturesSection() {
   return (
@@ -77,7 +77,7 @@ export function FeaturesSection() {
           </h2>
           <p className="text-xl text-purple-900/80 max-w-2xl mx-auto leading-relaxed font-light">
             Powerful features to create, customize, and share your digital
-            presence
+            presence 
           </p>
         </div>
 
@@ -88,5 +88,5 @@ export function FeaturesSection() {
         </div>
       </div>
     </section>
-  );
+  ); 
 }

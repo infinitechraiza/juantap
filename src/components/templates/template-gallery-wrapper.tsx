@@ -9,5 +9,5 @@ interface WrapperProps {
 }
 
 export default function TemplateGalleryWrapper({ templates }: WrapperProps) {
-  return <TemplateGallery templates={templates} />;
+  return <TemplateGallery templates={templates} />; 
 }

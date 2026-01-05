@@ -84,8 +84,52 @@ export default function AdminTemplatesPage({
   const handleEdit = (slug: string) => {
     router.push(`/admin/templates/${slug}/edit`);
   };
-  const handleDelete = (slug: string) => {
-    router.push(`/admin/templates/${slug}/delete`);
+  const handleDelete = async (slug: string) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this template? This action cannot be undone."
+    );
+    if (!confirmed) return;
+
+    try {
+      setIsLoading(true);
+
+      const token = localStorage.getItem("token");
+      if (!token) throw new Error("Not logged in");
+
+      const t = templates.find((x) => x.slug === slug);
+      if (!t) throw new Error("Template not found");
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/templates/${t.id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        let errMsg = "Failed to delete template";
+        try {
+          const json = await res.json();
+          if (json && json.message) errMsg = json.message;
+        } catch (e) {}
+        throw new Error(errMsg);
+      }
+
+      setTemplates((prev) => prev.filter((item) => item.id !== t.id));
+      toast.success("Template deleted");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else {
+        toast.error("Failed to delete template");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
   const routeToAdd = () => {
     router.push("/admin/templates/add");
@@ -101,7 +145,7 @@ export default function AdminTemplatesPage({
         <Button
           className="flex items-center gap-2 bg-blue-600 text-white"
           onClick={routeToAdd}
-        >
+        > 
           <Plus className="w-4 h-4" /> Add Template
         </Button>
       </div>
@@ -117,7 +161,7 @@ export default function AdminTemplatesPage({
             !showHidden
               ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white"
               : "bg-gray-300 text-gray-600"
-          }`}
+          }`} 
         >
           Show Visible
         </Button>
@@ -131,13 +175,13 @@ export default function AdminTemplatesPage({
             showHidden
               ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white"
               : "bg-gray-300 text-gray-600"
-          }`}
+          }`} 
         >
           Show Hidden
         </Button>
       </div>
 
-      {templates.length === 0 ? (
+      {templates.length === 0 ? ( 
         <div className="flex justify-center py-10">
           <Loader2 className="h-6 w-6 animate-spin text-gray-500" />
         </div>
@@ -147,7 +191,7 @@ export default function AdminTemplatesPage({
             const isPremium = template.category === "premium";
             const hasDiscount = !!(
               template.original_price && template.discount
-            );
+            ); 
 
             return (
               <Card
@@ -219,7 +263,7 @@ export default function AdminTemplatesPage({
                   </p>
 
                   <div className="flex flex-wrap gap-1">
-                    {template.tags?.slice(0, 3).map((tag: string) => (
+                    {template.tags?.slice(0, 3).map((tag: string) => ( 
                       <Badge key={tag} variant="outline" className="text-xs">
                         {tag}
                       </Badge>
@@ -230,7 +274,7 @@ export default function AdminTemplatesPage({
                 <CardFooter className="p-4 pt-0 flex justify-between items-center">
                   <span className="text-sm text-gray-500">
                     {template.created_at}
-                  </span>
+                  </span> 
                   {isPremium ? (
                     hasDiscount ? (
                       <div className="flex items-center gap-2">
@@ -238,7 +282,7 @@ export default function AdminTemplatesPage({
                           ₱{template.price}
                         </span>
                         <span className="text-sm text-gray-500 line-through">
-                          ₱{template.original_price}
+                          ₱{template.original_price} 
                         </span>
                       </div>
                     ) : (
@@ -264,5 +308,5 @@ export default function AdminTemplatesPage({
         </div>
       )}
     </div>
-  );
+  ); 
 }

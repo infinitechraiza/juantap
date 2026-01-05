@@ -65,5 +65,5 @@ export interface Template {
   isNew?: boolean;
   isPopular: boolean;
   createdAt?: string;
-
+ 
 }

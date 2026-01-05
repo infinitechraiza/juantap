@@ -82,7 +82,7 @@ export default function PublicProfilePage() {
         };
       }
 
-      setTemplateData(finalTemplate);
+      setTemplateData(finalTemplate); 
       if (user) {
         setUserData({
           ...user,
@@ -118,5 +118,5 @@ export default function PublicProfilePage() {
         />
       )}
     </main>
-  );
+  ); 
 }

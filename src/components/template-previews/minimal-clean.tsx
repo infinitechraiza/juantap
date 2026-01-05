@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -25,14 +26,14 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 
 interface SocialLink {
   id: string;
   username: string;
-  platform: string;
+  platform: string; 
   url: string;
   isVisible: boolean;
 }
@@ -74,7 +75,7 @@ export function MinimalClean() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={16} />,
@@ -104,7 +105,7 @@ export function MinimalClean() {
         const res = await fetch(endpoint, { headers });
         if (!res.ok) throw new Error("Failed to fetch profile");
 
-        const data = await res.json();
+        const data: any = await fetchJson(endpoint, { headers }, false);
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -172,7 +173,7 @@ export function MinimalClean() {
 
   return (
     <div
-      className="w-full flex justify-center p-5"
+      className="w-full flex justify-center p-5" 
       style={{
         background: backgroundColor,
         color: textColor,
@@ -187,7 +188,7 @@ export function MinimalClean() {
             background: !profile.coverImage
               ? `linear-gradient(135deg, ${gradientFrom || "#667eea"}, ${
                   gradientTo || "#764ba2"
-                })`
+                })` 
               : undefined,
           }}
         >
@@ -196,7 +197,7 @@ export function MinimalClean() {
               src={profile.coverImage}
               alt="Cover"
               className="w-full object-cover"
-            />
+            /> 
           )}
         </div>
 
@@ -208,14 +209,14 @@ export function MinimalClean() {
                 src={`${imageUrl}/storage/${profile.avatar}`}
                 alt={profile.displayName || "Avatar"}
                 className="w-full h-full object-cover"
-              />
+              /> 
             ) : (
               <User size={32} className="text-gray-500" />
             )}
           </div>
           <h1 className="mt-4 text-xl font-bold">
             {profile.displayName || "Display Name"}
-          </h1>
+          </h1> 
           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-2 justify-center">
             {profile.location && (
               <span className="flex items-center gap-1">
@@ -228,7 +229,7 @@ export function MinimalClean() {
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1 text-blue-500"
-              >
+              > 
                 <Globe size={12} /> {profile.website}
               </a>
             )}
@@ -237,7 +238,7 @@ export function MinimalClean() {
             <p className="text-sm text-gray-600 text-center mt-1">
               {profile.bio}
             </p>
-          )}
+          )} 
         </div>
 
         {/* Contact */}
@@ -245,7 +246,7 @@ export function MinimalClean() {
           <h2 className="text-sm font-semibold text-gray-500 uppercase">
             Contact
           </h2>
-          
+           
           {profile.email && (
             <div className="flex justify-between items-center bg-gray-50 rounded-lg p-3 text-sm">
               <div className="flex items-center gap-2">
@@ -254,12 +255,12 @@ export function MinimalClean() {
               <button
                 className="text-gray-400 hover:text-gray-600"
                 onClick={() => navigator.clipboard.writeText(profile.email)}
-              >
+              > 
                 <Copy size={16} />
               </button>
             </div>
           )}
-
+ 
           {profile.phone && (
             <div className="flex justify-between items-center bg-gray-50 rounded-lg p-3 text-sm">
               <div className="flex items-center gap-2">
@@ -268,7 +269,7 @@ export function MinimalClean() {
               <button
                 className="text-gray-400 hover:text-gray-600"
                 onClick={() => navigator.clipboard.writeText(profile.phone)}
-              >
+              > 
                 <Copy size={16} />
               </button>
             </div>
@@ -291,7 +292,7 @@ export function MinimalClean() {
                     .toLowerCase();
                   const icon = socialIconMap[platformKey] || (
                     <Globe size={14} />
-                  );
+                  ); 
                   return (
                     <a
                       key={link.id}
@@ -322,7 +323,7 @@ export function MinimalClean() {
             className="flex flex-col items-center text-sm"
           >
             <Share2 className="w-5 h-5 mb-1" /> Share
-          </button>
+          </button> 
         </div>
       </div>
 
@@ -364,4 +365,4 @@ export function MinimalClean() {
       </Dialog>
     </div>
   );
-}
+} 

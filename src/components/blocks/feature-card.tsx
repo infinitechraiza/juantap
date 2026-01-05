@@ -11,7 +11,7 @@ interface FeatureCardProps {
   icon: LucideIcon;
   title: string;
   description: string;
-  color: "blue" | "purple" | "green" | "orange" | "pink" | "indigo";
+  color: "blue" | "purple" | "green" | "orange" | "pink" | "indigo"; 
 }
 
 const colorVariants = {
@@ -37,12 +37,12 @@ export function FeatureCard({
             "w-12 h-12 rounded-lg flex items-center justify-center mb-4",
             colorVariants[color]
           )}
-        >
+        > 
           <Icon className="w-6 h-6" />
         </div>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
     </Card>
-  );
+  ); 
 }

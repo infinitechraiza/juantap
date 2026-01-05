@@ -26,7 +26,7 @@ interface PricingCardProps {
   borderClass?: string;
   iconColor?: string;
   onClick?: () => void; // ✅ ADDED: Optional onClick handler
-  loadingBtn?: string;
+  loadingBtn?: string; 
 }
 
 export function PricingCard({
@@ -88,5 +88,5 @@ export function PricingCard({
         </Button>
       </CardContent>
     </Card>
-  );
+  ); 
 }

@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QrCode, Download, Copy } from "lucide-react";
 import { useState } from "react";
@@ -25,7 +25,7 @@ export function QRCodeModal({ isOpen, onClose, profile }: QRCodeModalProps) {
     typeof window !== "undefined"
       ? `${window.location.origin}/${
           profile.username || profile.displayName || ""
-        }`
+        }` 
       : "";
 
   const copyUrl = async () => {
@@ -43,7 +43,7 @@ export function QRCodeModal({ isOpen, onClose, profile }: QRCodeModalProps) {
     try {
       const svg = document.getElementById(
         "qr-code-svg"
-      ) as SVGSVGElement | null;
+      ) as SVGSVGElement | null; 
       if (!svg) return;
 
       const serializer = new XMLSerializer();
@@ -55,7 +55,7 @@ export function QRCodeModal({ isOpen, onClose, profile }: QRCodeModalProps) {
 
       const svgBlob = new Blob([svgString], {
         type: "image/svg+xml;charset=utf-8",
-      });
+      }); 
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = () => {
@@ -110,7 +110,7 @@ export function QRCodeModal({ isOpen, onClose, profile }: QRCodeModalProps) {
             <div className="flex items-center justify-between">
               <code className="text-sm text-gray-800 truncate flex-1 mr-2">
                 {profileUrl}
-              </code>
+              </code> 
               <Button
                 variant="ghost"
                 size="sm"
@@ -129,7 +129,7 @@ export function QRCodeModal({ isOpen, onClose, profile }: QRCodeModalProps) {
               variant="outline"
               onClick={downloadQR}
               className="flex-1 bg-transparent"
-            >
+            > 
               <Download className="w-4 h-4 mr-2" />
               Download
             </Button>

@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -25,11 +26,12 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
 
+ 
 interface SocialLink {
   id: string;
   username: string;
@@ -77,7 +79,7 @@ export function RetroVintage() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -107,7 +109,7 @@ export function RetroVintage() {
         const res = await fetch(endpoint, { headers });
         if (!res.ok) throw new Error("Failed to fetch profile");
 
-        const data = await res.json();
+        const data: any = await fetchJson(endpoint, { headers }, false);
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -184,7 +186,7 @@ export function RetroVintage() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: bg,
         color: text,
         fontFamily: font,
@@ -203,18 +205,18 @@ export function RetroVintage() {
         <div
           className="h-28 w-full"
           style={{
-            background: profile?.coverImage
+            background: profile?.coverImage 
               ? `url(${profile.coverImage}) center/cover`
               : `linear-gradient(135deg, ${primary}, ${secondary})`,
           }}
         >
           {!profile?.coverImage && (
-            <div
+            <div 
               className="w-full h-full flex items-center justify-center text-white/80 text-sm"
               style={{
                 background: `linear-gradient(135deg, ${primary}, ${secondary})`,
               }}
-            ></div>
+            ></div> 
           )}
         </div>
 
@@ -249,7 +251,7 @@ export function RetroVintage() {
           {/* Online Status */}
           <span
             className="absolute top-16 right-[30%] text-black text-xs px-2 py-0.5 rounded-full font-bold animate-pulse"
-            style={{
+            style={{ 
               backgroundColor: accent,
               boxShadow: `0 0 15px ${accent}`,
               textShadow: `0 0 5px rgba(0,0,0,0.8)`,
@@ -268,14 +270,14 @@ export function RetroVintage() {
           >
             {profile?.displayName || "Display Name"}
           </h1>
-
+ 
           {profile?.location && (
             <p className="flex items-center gap-1 text-xs opacity-80 mt-1">
               <MapPin size={12} style={{ color: accent }} />
               {profile.location}
             </p>
           )}
-
+ 
           {profile?.bio && (
             <p className="mt-2 text-xs opacity-80 text-center leading-snug">
               {profile.bio}
@@ -293,7 +295,7 @@ export function RetroVintage() {
             <div className="px-6 py-3 space-y-2">
               <h3
                 className="text-xs font-bold uppercase tracking-wider"
-                style={{
+                style={{ 
                   color: accent,
                   textShadow: `0 0 5px ${accent}`,
                 }}
@@ -304,7 +306,7 @@ export function RetroVintage() {
               {profile?.email && (
                 <div
                   className="flex items-center justify-between rounded-lg p-2 text-xs border"
-                  style={{
+                  style={{ 
                     background: `rgba(255, 107, 157, 0.1)`,
                     borderColor: `${primary}50`,
                     boxShadow: `inset 0 0 10px ${primary}20`,
@@ -316,7 +318,7 @@ export function RetroVintage() {
                   </div>
 
                   <button
-                    className="opacity-60 hover:opacity-100 transition"
+                    className="opacity-60 hover:opacity-100 transition" 
                     onClick={() => copyToClipboard(profile.email!)}
                     style={{ filter: `drop-shadow(0 0 3px ${accent})` }}
                   >
@@ -328,7 +330,7 @@ export function RetroVintage() {
               {profile?.phone && (
                 <div
                   className="flex items-center justify-between rounded-lg p-2 text-xs border"
-                  style={{
+                  style={{ 
                     background: `rgba(196, 69, 105, 0.1)`,
                     borderColor: `${secondary}50`,
                     boxShadow: `inset 0 0 10px ${secondary}20`,
@@ -340,7 +342,7 @@ export function RetroVintage() {
                   </div>
 
                   <button
-                    className="opacity-60 hover:opacity-100 transition"
+                    className="opacity-60 hover:opacity-100 transition" 
                     onClick={() => copyToClipboard(profile.phone!)}
                     style={{ filter: `drop-shadow(0 0 3px ${accent})` }}
                   >
@@ -352,7 +354,7 @@ export function RetroVintage() {
               {profile?.website && (
                 <div
                   className="flex items-center gap-2 rounded-lg p-2 text-xs border"
-                  style={{
+                  style={{ 
                     background: `rgba(248, 181, 0, 0.1)`,
                     borderColor: `${accent}50`,
                     boxShadow: `inset 0 0 10px ${accent}20`,
@@ -384,7 +386,7 @@ export function RetroVintage() {
             <div className="px-6 py-3">
               <h3
                 className="text-xs font-bold uppercase tracking-wider mb-3"
-                style={{
+                style={{ 
                   color: secondary,
                   textShadow: `0 0 5px ${secondary}`,
                 }}
@@ -402,7 +404,7 @@ export function RetroVintage() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
                     return (
                       <a
                         key={link.id}
@@ -429,7 +431,7 @@ export function RetroVintage() {
         {/* Bottom Actions */}
         <div
           className="border-t"
-          style={{
+          style={{ 
             borderColor: primary,
             background: `rgba(45, 27, 105, 0.8)`,
           }}
@@ -438,7 +440,7 @@ export function RetroVintage() {
             <button
               onClick={() => setIsQRModalOpen(true)}
               className="flex flex-col items-center text-xs hover:scale-110 transition transform font-bold"
-              style={{
+              style={{ 
                 color: primary,
                 textShadow: `0 0 5px ${primary}`,
               }}
@@ -450,7 +452,7 @@ export function RetroVintage() {
             <button
               onClick={handleShare}
               className="flex flex-col items-center text-xs hover:scale-110 transition transform font-bold"
-              style={{
+              style={{ 
                 color: secondary,
                 textShadow: `0 0 5px ${secondary}`,
               }}
@@ -458,13 +460,14 @@ export function RetroVintage() {
               <Share2 className="w-4 h-4 mb-1" />
               <span>SHARE</span>
             </button>
+ 
           </div>
         </div>
       </div>
 
       {/* QR Modal */}
       <Dialog open={isQRModalOpen} onOpenChange={setIsQRModalOpen}>
-        <DialogContent
+        <DialogContent 
           className="sm:max-w-md border-4 rounded-2xl"
           style={{
             background: `rgba(45, 27, 105, 0.98)`,
@@ -475,7 +478,7 @@ export function RetroVintage() {
           <DialogHeader>
             <DialogTitle
               className="flex items-center gap-2 font-bold text-lg"
-              style={{
+              style={{ 
                 color: primary,
                 textShadow: `0 0 15px ${primary}, 0 0 30px ${accent}`,
                 fontFamily: font,
@@ -486,7 +489,7 @@ export function RetroVintage() {
           </DialogHeader>
 
           <div className="flex flex-col items-center space-y-4">
-            <div
+            <div 
               className="p-4 rounded-2xl border-4"
               style={{
                 borderColor: accent,
@@ -509,7 +512,7 @@ export function RetroVintage() {
               />
             </div>
 
-            <div
+            <div 
               className="w-full p-4 rounded-xl border-2"
               style={{
                 background: `rgba(255, 107, 157, 0.1)`,
@@ -519,7 +522,7 @@ export function RetroVintage() {
             >
               <p
                 className="text-sm mb-2 font-bold uppercase tracking-wide"
-                style={{
+                style={{ 
                   color: accent,
                   textShadow: `0 0 5px ${accent}`,
                 }}
@@ -537,7 +540,7 @@ export function RetroVintage() {
                   size="sm"
                   onClick={copyUrl}
                   className="font-bold hover:scale-105 transition transform"
-                  style={{
+                  style={{ 
                     color: primary,
                     border: `2px solid ${primary}60`,
                     textShadow: `0 0 5px ${primary}`,
@@ -552,7 +555,7 @@ export function RetroVintage() {
               <Button
                 variant="outline"
                 className="flex-1 font-bold text-sm hover:scale-105 transition transform border-2"
-                style={{
+                style={{ 
                   borderColor: secondary,
                   color: secondary,
                   textShadow: `0 0 3px ${secondary}`,
@@ -564,7 +567,7 @@ export function RetroVintage() {
               <Button
                 onClick={() => setIsQRModalOpen(false)}
                 className="flex-1 font-bold text-sm hover:scale-105 transition transform border-2"
-                style={{
+                style={{ 
                   background: primary,
                   color: "#ffffff",
                   borderColor: accent,
@@ -580,4 +583,4 @@ export function RetroVintage() {
       </Dialog>
     </div>
   );
-}
+} 

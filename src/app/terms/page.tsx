@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Logo } from "@/components/blocks/logo";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { X } from "lucide-react"; 
 
 export default function TermsPage() {
   return (
@@ -29,7 +29,7 @@ export default function TermsPage() {
           </Link>
           <p className="text-gray-700 text-sm">
             Welcome to JuanTap! By usivccxng our services, you agree to the
-            following terms:
+            following terms: 
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export default function TermsPage() {
 
           <p className="text-gray-500 text-xs text-center mt-4">
             These terms may be updated at any time. Continued use of the
-            platform constitutes your acceptance of the updated terms.
+            platform constitutes your acceptance of the updated terms. 
           </p>
 
           <p className="mt-2 text-center text-xs text-gray-400">
@@ -61,5 +61,5 @@ export default function TermsPage() {
         </CardContent>
       </Card>
     </div>
-  );
+  ); 
 }

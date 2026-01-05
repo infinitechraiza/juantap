@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { PricingCard } from "@/components/blocks/pricing-card";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; 
 
 export function TemplatesSection() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export function TemplatesSection() {
 
   const handleButtonClick = (planName: string) => {
     setLoadingBtn(planName);
-
+ 
     if (isLoggedIn) {
       router.push("/templates");
     } else {
@@ -54,7 +54,7 @@ export function TemplatesSection() {
       ],
       buttonText: "Start Free",
       buttonVariant: "outline" as const,
-      buttonClass: "bg-transparent",
+      buttonClass: "bg-transparent", 
       onClick: () => handleButtonClick("Free Templates"),
     },
     {
@@ -74,7 +74,7 @@ export function TemplatesSection() {
       buttonText: "Unlock Premium",
       buttonVariant: "default" as const,
       buttonClass:
-        "bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-800 hover:to-pink-800",
+        "bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-800 hover:to-pink-800", 
       badge: "Most Popular",
       borderClass: "border-2 border-purple-400 hover:border-purple-500",
       iconColor: "text-purple-600",
@@ -88,6 +88,7 @@ export function TemplatesSection() {
       className="py-20 px-4 bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100"
     >
       <div className="container mx-auto">
+ 
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-purple-800 to-pink-800 bg-clip-text text-transparent drop-shadow-sm">
             Choose Your Template Style
@@ -99,7 +100,7 @@ export function TemplatesSection() {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {pricingPlans.map((plan) => (
-            <PricingCard key={plan.name} {...plan} loadingBtn={loadingBtn} />
+            <PricingCard key={plan.name} {...plan} loadingBtn={loadingBtn} /> 
           ))}
         </div>
       </div>

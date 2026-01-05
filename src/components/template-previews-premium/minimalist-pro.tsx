@@ -25,7 +25,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
@@ -77,7 +77,7 @@ export function MinimalistPro() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -184,7 +184,7 @@ export function MinimalistPro() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: backgroundColor,
         color: textColor,
         fontFamily: fontFamily,
@@ -198,7 +198,7 @@ export function MinimalistPro() {
         }}
       >
         {/* Cover Image */}
-        <div className="h-28 w-full bg-gray-100"></div>
+        <div className="h-28 w-full bg-gray-100"></div> 
 
         {/* Avatar */}
         <div className="flex flex-col items-center px-6 -mt-12 relative">
@@ -228,14 +228,14 @@ export function MinimalistPro() {
           >
             {profile.displayName || "Display Name"}
           </h1>
-
+ 
           {profile.location && (
             <div className="flex items-center gap-1 mt-1">
               <MapPin size={14} className="text-gray-500" />
               <p className="text-sm text-gray-500">{profile.location}</p>
             </div>
           )}
-
+ 
           {profile.bio && (
             <p className="mt-2 text-sm text-gray-600 text-center leading-snug">
               {profile.bio}
@@ -259,7 +259,7 @@ export function MinimalistPro() {
                   {profile.website}
                 </a>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.website!)}
                 className="text-gray-400 hover:text-gray-600"
@@ -274,7 +274,7 @@ export function MinimalistPro() {
                 <Mail size={16} className="text-gray-500" />
                 <span className="truncate text-gray-700">{profile.email}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.email!)}
                 className="text-gray-400 hover:text-gray-600"
@@ -289,7 +289,7 @@ export function MinimalistPro() {
                 <Phone size={16} className="text-gray-500" />
                 <span className="text-gray-700">{profile.phone}</span>
               </div>
-
+ 
               <button
                 onClick={() => copyToClipboard(profile.phone!)}
                 className="text-gray-400 hover:text-gray-600"
@@ -318,7 +318,7 @@ export function MinimalistPro() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
                     return (
                       <a
                         key={link.id}
@@ -344,7 +344,7 @@ export function MinimalistPro() {
         <div
           className="flex justify-around border-t bg-gray-50/50 p-4"
           style={{ borderColor: "#e5e7eb" }}
-        >
+        > 
           <button
             onClick={() => setIsQRModalOpen(true)}
             className="flex flex-col items-center text-xs text-gray-600 hover:text-gray-800 transition"
@@ -352,7 +352,7 @@ export function MinimalistPro() {
             <QrCode className="w-5 h-5 mb-1" />
             QR Code
           </button>
-
+ 
           <button
             onClick={handleShare}
             className="flex flex-col items-center text-xs text-gray-600 hover:text-gray-800 transition"
@@ -360,6 +360,7 @@ export function MinimalistPro() {
             <Share2 className="w-5 h-5 mb-1" />
             Share
           </button>
+ 
         </div>
       </div>
 
@@ -407,4 +408,4 @@ export function MinimalistPro() {
       </Dialog>
     </div>
   );
-}
+} 

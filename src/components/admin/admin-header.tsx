@@ -1,7 +1,7 @@
 import { Bell, Search, Settings, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"; 
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +9,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu"; 
 
 export function AdminHeader() {
   return (
@@ -44,7 +44,7 @@ export function AdminHeader() {
                     <AvatarImage
                       src="/placeholder.svg?height=32&width=32"
                       alt="Admin"
-                    />
+                    /> 
                     <AvatarFallback>AD</AvatarFallback>
                   </Avatar>
                 </Button>
@@ -57,7 +57,7 @@ export function AdminHeader() {
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
                       admin@juantap.com
-                    </p>
+                    </p> 
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -77,5 +77,5 @@ export function AdminHeader() {
         </div>
       </div>
     </header>
-  );
+  ); 
 }

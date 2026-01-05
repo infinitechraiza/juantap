@@ -12,7 +12,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
     "linear-gradient"
   )
     ? { background: profile.template.backgroundColor }
-    : { backgroundColor: profile.template.backgroundColor };
+    : { backgroundColor: profile.template.backgroundColor }; 
 
   return (
     <div className="min-h-screen" style={backgroundStyle}>
@@ -24,5 +24,5 @@ export function PublicProfile({ profile }: PublicProfileProps) {
         </div>
       </div>
     </div>
-  );
+  ); 
 }

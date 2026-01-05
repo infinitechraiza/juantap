@@ -1,6 +1,6 @@
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 import { Logo } from "@/components/blocks/logo";
-import Link from "next/link";
+import Link from "next/link"; 
 
 export default function ForgotPasswordPage() {
   return (
@@ -13,7 +13,7 @@ export default function ForgotPasswordPage() {
           </Link>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
             Forgot your password?
-          </h1>
+          </h1> 
           <p className="text-gray-600">
             Enter your email and we&apos;ll send you a reset link
           </p>
@@ -29,12 +29,12 @@ export default function ForgotPasswordPage() {
             <Link
               href="/login"
               className="font-medium text-blue-600 hover:text-blue-500 transition-colors"
-            >
+            > 
               Sign in
             </Link>
           </p>
         </div>
       </div>
     </div>
-  );
+  ); 
 }

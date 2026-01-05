@@ -20,7 +20,7 @@ export function CTASection() {
     router.push(href);
   };
 
-  const getLink = () => (isLoggedIn ? "/templates" : "/register");
+  const getLink = () => (isLoggedIn ? "/templates" : "/register"); 
 
   return (
     <section className="py-20 px-4 bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 relative overflow-hidden">
@@ -29,13 +29,13 @@ export function CTASection() {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-br from-indigo-200/20 to-purple-200/20 rounded-full blur-3xl" />
 
       <div className="container mx-auto text-center relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 py-2 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 bg-clip-text text-transparent">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 py-2 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 bg-clip-text text-transparent"> 
           Ready to Create Your Digital Identity?
         </h2>
 
         <p className="text-xl mb-8 text-gray-700 max-w-2xl mx-auto leading-relaxed font-light">
           Join thousands of users who are already networking smarter with
-          JuanTap. Create your profile in minutes and start sharing instantly.
+          JuanTap. Create your profile in minutes and start sharing instantly. 
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -51,7 +51,7 @@ export function CTASection() {
               <>
                 Get Started Free <ArrowRight className="w-5 h-5 ml-2" />
               </>
-            )}
+            )} 
           </Button>
 
           <Button
@@ -66,5 +66,5 @@ export function CTASection() {
         </div>
       </div>
     </section>
-  );
+  ); 
 }

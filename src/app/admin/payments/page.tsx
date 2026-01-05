@@ -44,7 +44,7 @@ export default function AdminPaymentsPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }; 
 
   return (
     <div className="p-6 space-y-6">
@@ -63,10 +63,10 @@ export default function AdminPaymentsPage() {
               columns={columns}
               data={payments}
               refreshData={fetchPayments}
-            />
+            /> 
           )}
         </CardContent>
       </Card>
     </div>
-  );
+  ); 
 }

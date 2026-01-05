@@ -20,7 +20,7 @@ export function ContactInfo({ profile }: ContactInfoProps) {
     } catch (err) {
       console.error("Failed to copy:", err);
     }
-  };
+  }; 
 
   return (
     <div className="space-y-3">
@@ -66,5 +66,5 @@ export function ContactInfo({ profile }: ContactInfoProps) {
         </div>
       )}
     </div>
-  );
+  ); 
 }

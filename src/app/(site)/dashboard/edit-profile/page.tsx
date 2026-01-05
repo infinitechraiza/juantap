@@ -62,7 +62,7 @@ export default function EditProfilePage() {
   const [profile, setProfile] = useState<Profile>({
     name: "",
     email: "",
-  });
+  }); 
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>([
     {
       id: null,
@@ -96,22 +96,26 @@ export default function EditProfilePage() {
     formData.append("website", profile.website || "");
     formData.append("location", profile.location || "");
 
-    socialLinks.forEach((link, index) => {
-      if (link.id !== null && link.id !== undefined) {
-        formData.append(`social_links[${index}][id]`, String(link.id));
-      }
-      formData.append(`social_links[${index}][platform]`, link.platform);
-      formData.append(`social_links[${index}][url]`, link.url);
-      formData.append(
-        `social_links[${index}][display_name]`,
-        link.display_name || ""
-      );
-      formData.append(
-        `social_links[${index}][is_visible]`,
-        link.is_visible ? "1" : "0"
-      );
-    });
-
+    // Only send social links that have at least platform and url filled
+    socialLinks
+      .map((l) => ({ ...l }))
+      .filter((link) => (link.platform || "").trim() !== "" && (link.url || "").trim() !== "")
+      .forEach((link, index) => {
+        if (link.id !== null && link.id !== undefined) {
+          formData.append(`social_links[${index}][id]`, String(link.id));
+        }
+        formData.append(`social_links[${index}][platform]`, link.platform);
+        formData.append(`social_links[${index}][url]`, link.url);
+        formData.append(
+          `social_links[${index}][display_name]`,
+          link.display_name || ""
+        );
+        formData.append(
+          `social_links[${index}][is_visible]`,
+          link.is_visible ? "1" : "0"
+        );
+      });
+ 
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/profile`, {
         method: "POST",
@@ -122,30 +126,99 @@ export default function EditProfilePage() {
       });
 
       if (res.ok) {
-        const data = await res.json();
-        setProfile((prev: Profile) => ({ ...prev, ...data }));
+        // Refresh user data after successful save so we get updated avatar and profile
+        try {
+          const userRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/json",
+            },
+          });
+
+          if (userRes.ok) {
+            const userData = await userRes.json();
+            const socialLinks =
+              userData?.profile?.social_links || userData?.profile?.socialLinks || [];
+
+            setProfile((prev: Profile) => ({
+              ...prev,
+              ...userData.profile,
+              profile_image: userData.profile_image || prev.profile_image,
+              display_name: userData.display_name ?? prev.display_name,
+              email: userData.email ?? prev.email,
+              username: userData.username ?? prev.username,
+              name: userData.name ?? prev.name,
+              firstname: userData.firstname ?? prev.firstname,
+              lastname: userData.lastname ?? prev.lastname,
+            }));
+
+            setSocialLinks(
+              socialLinks.map((link: any) => ({
+                id: link.id ?? null,
+                platform: link.platform ?? "",
+                url: link.url ?? "",
+                display_name: link.username ?? link.display_name ?? "",
+                is_visible: !!(link.isVisible ?? link.is_visible),
+              }))
+            );
+          }
+        } catch (e) {
+          // ignore
+        }
+
         toast.success("Profile saved!");
       } else if (res.status === 422) {
         // Validation errors
-        const err = await res.json();
-        if (err.errors?.username) {
+        let err: any = null;
+        try {
+          err = await res.json();
+        } catch (e) {
+          console.error("Failed to parse 422 response as JSON", e);
+        }
+
+        if (err?.errors?.username) {
           toast.error("Username is already taken. Please choose another.");
         } else {
-          // Show the first validation error if any
-          const firstError = Object.values(err.errors || {})[0]?.[0];
-          toast.error(
-            firstError || "Validation error. Please check your input."
-          );
+          // Safely extract the first validation message
+          const values = Object.values(err?.errors || {});
+          let firstError: string | undefined;
+
+          if (values.length > 0) {
+            const first = values[0];
+            if (Array.isArray(first)) {
+              firstError = String(first[0]);
+            } else {
+              firstError = String(first);
+            }
+          }
+
+          toast.error(firstError || "Validation error. Please check your input.");
         }
       } else {
-        const err = await res.json();
-        toast.error("Error: " + JSON.stringify(err));
+        // Attempt to parse JSON, fall back to text
+        let body: any = null;
+        try {
+          body = await res.json();
+        } catch (e) {
+          try {
+            body = await res.text();
+          } catch (e2) {
+            body = null;
+          }
+        }
+
+        console.error("Profile save failed", { status: res.status, body });
+        toast.error(`Error saving profile: ${res.status} ${
+          body && typeof body === "string" ? body : JSON.stringify(body)
+        }`);
       }
     } catch (err) {
       console.error("Failed to save profile", err);
-      toast.error(
-        "Failed to save profile. Username maybe already taken. Please try again."
-      );
+      if (err instanceof Error) {
+        toast.error(err.message);
+      } else {
+        toast.error("Failed to save profile. Check console for details.");
+      }
     } finally {
       setIsSaving(false); // stop loading
     }
@@ -154,7 +227,7 @@ export default function EditProfilePage() {
   useEffect(() => {
     const fetchProfile = async () => {
       const token = localStorage.getItem("token");
-      if (!token) return;
+      if (!token) return; 
 
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
@@ -177,7 +250,7 @@ export default function EditProfilePage() {
             firstname,
             lastname,
           } = userData;
-          const socialLinks = userData?.profile?.social_links || [];
+          const socialLinks = userData?.profile?.social_links || []; 
 
           setProfile((prev: Profile) => ({
             ...prev,
@@ -189,7 +262,7 @@ export default function EditProfilePage() {
             name,
             firstname,
             lastname,
-          }));
+          })); 
 
           setSocialLinks(
             socialLinks.map((link: SocialLink) => ({
@@ -277,13 +350,13 @@ export default function EditProfilePage() {
   // ✅ ADD THIS LINE BEFORE THE RETURN
   // Show nothing while checking auth
   if (isAuthenticated === null) return null;
-  if (!profile) return <div className="p-8 text-white">Loading profile...</div>;
+  if (!profile) return <div className="p-8 text-white">Loading profile...</div>; 
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          {/* Header */}
+          {/* Header */} 
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-4">
               <Link href="/">
@@ -297,13 +370,13 @@ export default function EditProfilePage() {
                 <p className="text-white">
                   Update your profile information and customize your digital
                   presence.
-                </p>
+                </p> 
               </div>
             </div>
           </div>
 
           <div className="space-y-8">
-            {/* Profile Picture */}
+            {/* Profile Picture */} 
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -318,7 +391,10 @@ export default function EditProfilePage() {
                       src={
                         previewURL ||
                         (profile.profile_image
-                          ? `${process.env.NEXT_PUBLIC_IMAGE_URL}/storage/${profile.profile_image}`
+                          ? // if backend returned a full URL use it, otherwise use storage path
+                            (profile.profile_image.startsWith("http")
+                              ? profile.profile_image
+                              : `${process.env.NEXT_PUBLIC_IMAGE_URL}/storage/${profile.profile_image}`)
                           : "/avatar.png")
                       }
                     />
@@ -328,7 +404,7 @@ export default function EditProfilePage() {
                   </Avatar>
 
                   <div className="space-y-2">
-                    {/* ✅ Hidden file input with ref */}
+                    {/* ✅ Hidden file input with ref */} 
                     <input
                       type="file"
                       accept="image/png, image/jpeg"
@@ -357,7 +433,7 @@ export default function EditProfilePage() {
                           }
 
                           setAvatarFile(file);
-                          setPreviewURL(URL.createObjectURL(file));
+                          setPreviewURL(URL.createObjectURL(file)); 
                         }
                       }}
                       className="hidden"
@@ -368,7 +444,7 @@ export default function EditProfilePage() {
                       size="sm"
                       className="bg-transparent"
                       onClick={() => avatarInputRef.current?.click()}
-                    >
+                    > 
                       <Upload className="w-4 h-4 mr-2" />
                       Upload New Picture
                     </Button>
@@ -379,14 +455,14 @@ export default function EditProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Basic Information */}
+            {/* Basic Information */} 
             <Card>
               <CardHeader>
                 <CardTitle>Basic Information</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div>
+                  <div> 
                     <Label htmlFor="Name">First Name</Label>
                     <Input
                       id="firstName"
@@ -397,27 +473,27 @@ export default function EditProfilePage() {
                       placeholder="Enter your first name"
                     />
                   </div>
-                  <div>
+                  <div> 
                     <Label htmlFor="lastname">Last Name</Label>
                     <Input
                       id="lastname"
                       value={profile.lastname || ""}
                       onChange={(e) =>
                         setProfile({ ...profile, lastname: e.target.value })
-                      }
+                      } 
                       placeholder="Enter your last name"
                     />
                   </div>
                 </div>
 
-                <div>
+                <div> 
                   <Label htmlFor="displayName">Display Name</Label>
                   <Input
                     id="displayName"
                     value={profile.display_name || ""}
                     onChange={(e) =>
                       setProfile({ ...profile, display_name: e.target.value })
-                    }
+                    } 
                     placeholder="How your name appears on your profile"
                   />
                 </div>
@@ -429,7 +505,7 @@ export default function EditProfilePage() {
                       {(process.env.NEXT_PUBLIC_FRONTEND_URL?.replace(
                         /^https?:\/\//,
                         ""
-                      ) ?? "localhost:3000") + "/"}
+                      ) ?? "localhost:3000") + "/"} 
                     </span>
 
                     <div className="flex items-center gap-2">
@@ -464,14 +540,14 @@ export default function EditProfilePage() {
                   )}
                 </div>
 
-                <div>
+                <div> 
                   <Label htmlFor="bio">Bio</Label>
                   <Textarea
                     id="bio"
                     value={profile.bio || ""}
                     onChange={(e) =>
                       setProfile({ ...profile, bio: e.target.value })
-                    }
+                    } 
                     placeholder="Tell people about yourself..."
                     rows={3}
                   />
@@ -481,7 +557,7 @@ export default function EditProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Contact Information */}
+            {/* Contact Information */} 
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -491,7 +567,7 @@ export default function EditProfilePage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div>
+                  <div> 
                     <Label htmlFor="email" className="flex items-center gap-2">
                       <Mail className="w-4 h-4" />
                       Email
@@ -506,7 +582,7 @@ export default function EditProfilePage() {
                       placeholder="your@email.com"
                     />
                   </div>
-                  <div>
+                  <div> 
                     <Label htmlFor="phone" className="flex items-center gap-2">
                       <Phone className="w-4 h-4" />
                       Phone
@@ -518,7 +594,7 @@ export default function EditProfilePage() {
                         const digits = e.target.value
                           .replace(/\D/g, "")
                           .slice(0, 11);
-                        setProfile({ ...profile, phone: digits });
+                        setProfile({ ...profile, phone: digits }); 
                       }}
                       placeholder="09156277266"
                       maxLength={11}
@@ -532,7 +608,7 @@ export default function EditProfilePage() {
                     <Label
                       htmlFor="website"
                       className="flex items-center gap-2"
-                    >
+                    > 
                       <Globe className="w-4 h-4" />
                       Website
                     </Label>
@@ -549,7 +625,7 @@ export default function EditProfilePage() {
                     <Label
                       htmlFor="location"
                       className="flex items-center gap-2"
-                    >
+                    > 
                       <MapPin className="w-4 h-4" />
                       Location
                     </Label>
@@ -558,7 +634,7 @@ export default function EditProfilePage() {
                       value={profile.location || ""}
                       onChange={(e) =>
                         setProfile({ ...profile, location: e.target.value })
-                      }
+                      } 
                       placeholder="City, Country"
                     />
                   </div>
@@ -566,7 +642,7 @@ export default function EditProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Social Links */}
+            {/* Social Links */} 
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
@@ -657,7 +733,7 @@ export default function EditProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Save Button */}
+            {/* Save Button */} 
             <div className="flex justify-end">
               <Button
                 onClick={handleSave}
@@ -681,5 +757,5 @@ export default function EditProfilePage() {
         </div>
       </main>
     </div>
-  );
+  ); 
 }

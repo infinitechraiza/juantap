@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import {
   Mail,
   Phone,
@@ -25,7 +26,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
@@ -76,7 +77,7 @@ export function ClassicBlue() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -87,7 +88,7 @@ export function ClassicBlue() {
     youtube: <Youtube size={14} />,
     tiktok: <Music size={14} />,
   };
-  const pathname = usePathname();
+  const pathname = usePathname(); 
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -107,8 +108,8 @@ export function ClassicBlue() {
         const res = await fetch(endpoint, { headers });
         if (!res.ok) throw new Error("Failed to fetch profile");
 
-        const data = await res.json();
-        
+        const data: any = await fetchJson(endpoint, { headers }, false);
+         
         setProfile({
           username: data.username,
           displayName: data.display_name,
@@ -185,7 +186,7 @@ export function ClassicBlue() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: backgroundColor,
         color: textColor,
         fontFamily: fontFamily,
@@ -193,6 +194,7 @@ export function ClassicBlue() {
     >
       {/* Card Container */}
       <div className="w-full max-w-sm bg-white shadow-lg rounded-2xl overflow-hidden border border-gray-200 transition hover:shadow-xl hover:-translate-y-1 duration-300">
+ 
         {/* Cover Image */}
         <div className="h-28 w-full" style={{ backgroundColor: primary }}>
           {profile.coverImage ? (
@@ -202,7 +204,7 @@ export function ClassicBlue() {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div
+            <div 
               className="w-full h-full flex items-center justify-center text-white/80 text-sm"
               style={{ backgroundColor: primary }}
             />
@@ -329,14 +331,14 @@ export function ClassicBlue() {
                         {link.username}
                       </a>
                     );
-                  })}
+                  })} 
               </div>
             </div>
           </div>
         )}
 
         {/* Bottom Actions */}
-        <div
+        <div 
           className="flex justify-around border-t p-4"
           style={{ borderColor: accent + "30" }}
         >
@@ -354,6 +356,7 @@ export function ClassicBlue() {
             <Share2 className="w-5 h-5 mb-1" style={{ color: secondary }} />
             Share
           </button>
+ 
         </div>
       </div>
 
@@ -371,7 +374,7 @@ export function ClassicBlue() {
 
             <a href={profileUrl} target="_blank" rel="noopener noreferrer">
               {profileUrl}
-            </a>
+            </a> 
             <div className="w-full p-3 bg-gray-50 rounded-lg">
               <p className="text-sm text-gray-600 mb-2">Profile URL:</p>
               <div className="flex items-center justify-between">
@@ -395,4 +398,4 @@ export function ClassicBlue() {
       </Dialog>
     </div>
   );
-}
+} 

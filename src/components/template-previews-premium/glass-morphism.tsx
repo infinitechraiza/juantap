@@ -25,7 +25,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"; 
 import { Button } from "@/components/ui/button";
 import { QRCodeSVG } from "qrcode.react";
 import { usePathname } from "next/navigation";
@@ -33,13 +33,13 @@ import { usePathname } from "next/navigation";
 interface SocialLink {
   id: string;
   username: string;
-  platform: string;
+  platform: string; 
   url: string;
   isVisible: boolean;
 }
 
 interface ProfileData {
-  username?: string;
+  username?: string; 
   displayName?: string;
   location?: string;
   bio?: string;
@@ -76,7 +76,7 @@ export function GlassMorphism() {
     ? `${frontendUrl}/${profile.username}`
     : profile?.displayName
     ? `${frontendUrl}/${profile.displayName}`
-    : frontendUrl;
+    : frontendUrl; 
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={14} />,
@@ -87,7 +87,7 @@ export function GlassMorphism() {
     youtube: <Youtube size={14} />,
     tiktok: <Music size={14} />,
   };
-  const pathname = usePathname();
+  const pathname = usePathname(); 
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -128,7 +128,7 @@ export function GlassMorphism() {
               "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
             textColor: data.profile?.textColor || "#1f2937",
             fontFamily:
-              data.profile?.font_style || "'SF Pro Display', sans-serif",
+              data.profile?.font_style || "'SF Pro Display', sans-serif", 
             primary: data.profile?.primary || "#6366f1",
             secondary: data.profile?.secondary || "#8b5cf6",
             accent: data.profile?.accent || "#ec4899",
@@ -190,7 +190,7 @@ export function GlassMorphism() {
       className={`w-full p-4 flex justify-center items-center ${
         pathname.startsWith("/profile/") ? "min-h-screen" : ""
       }`}
-      style={{
+      style={{ 
         background: backgroundColor,
         color: textColor,
         fontFamily: fontFamily,
@@ -213,7 +213,7 @@ export function GlassMorphism() {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-sm text-white/70"></div>
+            <div className="w-full h-full flex items-center justify-center text-sm text-white/70"></div> 
           )}
         </div>
 
@@ -226,7 +226,7 @@ export function GlassMorphism() {
               boxShadow: `0 4px 30px rgba(0, 0, 0, 0.1), 0 0 15px ${accent}`,
             }}
           >
-            {/* Avatar */}
+            {/* Avatar */} 
             {profile.avatar ? (
               <img
                 src={`${imageUrl}/storage/${profile.avatar}`}
@@ -253,7 +253,7 @@ export function GlassMorphism() {
             {profile.displayName || "Display Name"}
           </h1>
 
-          {/* Location */}
+          {/* Location */} 
           {profile.location && (
             <div className="flex items-center gap-1 mt-1">
               <MapPin size={12} className="text-white/80" />
@@ -261,7 +261,7 @@ export function GlassMorphism() {
             </div>
           )}
 
-          {/* Bio */}
+          {/* Bio */} 
           {profile.bio && (
             <p className="mt-2 text-xs text-white/80 text-center leading-snug">
               {profile.bio}
@@ -273,7 +273,7 @@ export function GlassMorphism() {
         <div className="px-6 py-3 space-y-2 mt-4">
           {/* Website */}
           {profile.website && (
-            <div
+            <div 
               className="flex items-center justify-between rounded-lg p-3 text-sm backdrop-blur-sm bg-white/10"
               style={{ border: `1px solid rgba(255,255,255,0.2)` }}
             >
@@ -290,7 +290,7 @@ export function GlassMorphism() {
                 </a>
               </div>
 
-              {/* Copy Button */}
+              {/* Copy Button */} 
               <button
                 onClick={() => copyToClipboard(profile.website!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -302,7 +302,7 @@ export function GlassMorphism() {
 
           {/* Email */}
           {profile.email && (
-            <div
+            <div 
               className="flex items-center justify-between rounded-lg p-3 text-sm backdrop-blur-sm bg-white/10"
               style={{ border: `1px solid rgba(255,255,255,0.2)` }}
             >
@@ -311,7 +311,7 @@ export function GlassMorphism() {
                 <span className="truncate">{profile.email}</span>
               </div>
 
-              {/* Copy Button */}
+              {/* Copy Button */} 
               <button
                 onClick={() => copyToClipboard(profile.email!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -323,7 +323,7 @@ export function GlassMorphism() {
 
           {/* Phone */}
           {profile.phone && (
-            <div
+            <div 
               className="flex items-center justify-between rounded-lg p-3 text-sm backdrop-blur-sm bg-white/10"
               style={{ border: `1px solid rgba(255,255,255,0.2)` }}
             >
@@ -332,7 +332,7 @@ export function GlassMorphism() {
                 <span>{profile.phone}</span>
               </div>
 
-              {/* Copy Button */}
+              {/* Copy Button */} 
               <button
                 onClick={() => copyToClipboard(profile.phone!)}
                 className="text-white/60 hover:text-white/80 transition"
@@ -363,7 +363,7 @@ export function GlassMorphism() {
                       .toLowerCase();
                     const icon = socialIconMap[platformKey] || (
                       <Globe size={14} />
-                    );
+                    ); 
                     return (
                       <a
                         key={link.id}
@@ -386,7 +386,7 @@ export function GlassMorphism() {
         )}
 
         {/* Bottom Actions */}
-        <div
+        <div 
           className="flex justify-around border-t backdrop-blur-sm bg-white/5 p-4"
           style={{ borderColor: "rgba(255,255,255,0.3)" }}
         >
@@ -400,7 +400,7 @@ export function GlassMorphism() {
             />
             QR Code
           </button>
-
+ 
           <button
             onClick={handleShare}
             className="flex flex-col items-center text-xs text-white/80 hover:text-white transition"
@@ -410,7 +410,7 @@ export function GlassMorphism() {
               style={{ filter: `drop-shadow(0 0 3px ${secondary})` }}
             />
             Share
-          </button>
+          </button> 
         </div>
       </div>
 
@@ -423,7 +423,7 @@ export function GlassMorphism() {
               QR Code for {profile.displayName}
             </DialogTitle>
           </DialogHeader>
-
+ 
           <div className="flex flex-col items-center space-y-4">
             <QRCodeSVG
               value={profileUrl}
@@ -436,14 +436,14 @@ export function GlassMorphism() {
                 excavate: true,
               }}
             />
-
+ 
             <div className="w-full p-3 bg-gray-50 rounded-lg">
               <p className="text-sm text-gray-600 mb-2">Profile URL:</p>
               <div className="flex items-center justify-between">
                 <code className="text-sm text-gray-800 truncate flex-1 mr-2">
                   {profileUrl}
                 </code>
-
+ 
                 <Button variant="ghost" size="sm" onClick={copyUrl}>
                   {copied ? "Copied!" : "Copy"}
                 </Button>
@@ -454,7 +454,7 @@ export function GlassMorphism() {
                 <Download className="w-4 h-4 mr-2" />
                 Download
               </Button>
-
+ 
               <Button onClick={() => setIsQRModalOpen(false)}>Close</Button>
             </div>
           </div>
@@ -462,4 +462,4 @@ export function GlassMorphism() {
       </Dialog>
     </div>
   );
-}
+} 

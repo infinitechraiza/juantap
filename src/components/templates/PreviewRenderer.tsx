@@ -41,7 +41,7 @@ interface SocialLink {
 
 interface PreviewRendererProps {
   template: Template;
-  user: User;
+  user?: User;
 }
 
 export const PreviewRenderer: React.FC<PreviewRendererProps> = ({

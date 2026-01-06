@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,7 +19,7 @@ export function StatsCards() {
         setTotalTemplates("N/A");
         setRevenue("N/A");
         setPendingPayments("N/A");
-        return; 
+        return;
       }
 
       try {
@@ -87,32 +88,28 @@ export function StatsCards() {
     }
 
     fetchStats();
-  }, []); 
+  }, []);
 
   const stats = [
     {
       title: "Total Users",
       value: totalUsers,
       icon: Users,
-      bgColor: "from-violet-500 to-violet-900", 
     },
     {
       title: "Total Templates",
       value: totalTemplates,
       icon: FileText,
-      bgColor: "from-blue-500 to-blue-900", 
     },
     {
       title: "Revenue",
       value: revenue,
       icon: ShoppingBag,
-      bgColor: "from-green-400 to-green-700",
     },
     {
       title: "Pending Payments",
       value: pendingPayments,
       icon: Eye,
-      bgColor: "from-yellow-400 to-yellow-700",
     },
   ];
 
@@ -121,31 +118,22 @@ export function StatsCards() {
       {stats.map((stat) => {
         const Icon = stat.icon;
         return (
-          <Card key={stat.title} className={`bg-gradient-to-b bg-gradient-to-br from-pink-200 via-pink-500 to-purple-500 p-6`}>
+          <Card key={stat.title} className={`bg-white to-purple-500 p-6`}>
             <div className="flex items-center gap-3 my-5 mx-5">
-              <Icon className={`h-12 w-12 text-white flex-shrink-0`} />
-              <div className="flex flex-col">
-                <CardTitle className="text-sm font-medium text-white">
+              <Icon className={`h-12 w-12 text-gray-700 flex-shrink-0`} />
+              <div className="flex flex-col m-2">
+                <CardTitle className="text-sm font-medium text-gray-700">
                   {stat.title}
                 </CardTitle>
-                <div className="text-3xl font-bold text-white">
+                <div className="text-3xl font-bold text-gray-700">
                   {stat.value}
                 </div>
               </div>
             </div>
 
-            {/* Floating particles (reused from Hero) */}
-            <div className="relative inset-0 opacity-30 pointer-events-none">
-              <div className="absolute top-10 left-10 w-2 h-2 bg-white rounded-full animate-pulse"></div>
-              <div className="absolute top-20 right-20 w-1 h-1 bg-whiye rounded-full animate-ping"></div>
-              <div className="absolute bottom-20 left-0 w-1 h-1 bg-white rounded-full animate-ping"></div>
-              <div className="absolute bottom-20 right-1 w-3 h-3 bg-white rounded-full animate-bounce"></div>
-              <div className="absolute top-1/2 right-10 w-2 h-2 bg-white rounded-full animate-pulse delay-1000"></div>
-              <div className="absolute bottom-10 right-3 w-1 h-1 bg-white rounded-full animate-ping delay-500"></div>
-            </div>
           </Card>
         );
       })}
     </div>
-  ); 
+  );
 }

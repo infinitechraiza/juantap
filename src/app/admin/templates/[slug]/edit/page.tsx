@@ -17,23 +17,40 @@ type Template = {
   slug: string;
   name: string;
   description: string;
-  colors: Record<string, string>;
-  fonts: Record<string, string>;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    text: string;
+  };
+  fonts: {
+    heading: string;
+    body: string;
+  };
   features: string[] | object;
   tags: string[] | object;
-  socialStyle?: string;
-  connectStyle?: string;
+  layout: "minimal" | "modern" | "creative" | "professional" | "artistic";
+  socialStyle: "default" | "circles" | "fullblock";
+  connectStyle: "grid" | "list" | "compact";
   is_hidden?: boolean;
 };
 
 type TemplatePayload = Omit<
   Template,
-  "features" | "colors" | "fonts" | "tags"
+  "features" | "colors" | "fonts" | "layout"|  "socialStyle"| "connectStyle" | "tags"
 > & {
-  features: string;
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
   colors: string;
   fonts: string;
+  features: string;
   tags: string;
+  social_style: string;
+  connect_style: string;
+  is_hidden?: boolean;
 };
 
 export default function EditTemplatePage() {
@@ -83,13 +100,13 @@ export default function EditTemplatePage() {
         slug: template.slug,
         name: template.name,
         description: template.description,
-        socialStyle: template.socialStyle,
-        connectStyle: template.connectStyle,
         is_hidden: template.is_hidden,
-        // Convert to JSON strings for Laravel 
+        // Convert to JSON strings for Laravel
         features: JSON.stringify(template.features),
         colors: JSON.stringify(template.colors),
         fonts: JSON.stringify(template.fonts),
+        social_style: JSON.stringify(template.socialStyle),
+        connect_style: JSON.stringify(template.connectStyle),
         tags: JSON.stringify(template.tags),
       };
 
@@ -125,7 +142,7 @@ export default function EditTemplatePage() {
   };
 
   if (loading) return <p>Loading template...</p>;
-  if (!template) return <p>Template not found</p>; 
+  if (!template) return <p>Template not found</p>;
 
   // Update color helper
   const updateColor = (key: string, value: string) => {
@@ -136,7 +153,7 @@ export default function EditTemplatePage() {
         [key]: value,
       },
     });
-  }; 
+  };
 
   return (
     <div className="p-6">
@@ -153,220 +170,238 @@ export default function EditTemplatePage() {
         </p>
       </div>
 
-      {/* Basic Info */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Basic Info</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>Slug</Label>
-            <Input
-              value={template.slug}
-              disabled
-              className="bg-gray-100 cursor-not-allowed"
-            />
-          </div>
-          <div>
-            <Label>Name</Label>
-            <Input
-              value={template.name}
-              onChange={(e) =>
-                setTemplate({ ...template, name: e.target.value })
-              }
-            />
-          </div>
-          <div>
-            <Label>Description</Label>
-            <Textarea
-              value={template.description}
-              onChange={(e) =>
-                setTemplate({ ...template, description: e.target.value })
-              }
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Visibility / Hide Template */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Design Customization</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <Label>Social Links</Label>
-            <select
-              className="w-full border rounded p-2"
-              value={template.socialStyle ? "default" : "circles"}
-              onChange={(e) =>
-                setTemplate({ ...template, is_hidden: e.target.value === "1" })
-              }
-            >
-              <option value="default">Default</option>
-              <option value="circles">Circles</option>
-              <option value="fullblock">Full Block</option>
-            </select>
-          </div>
-          <div>
-            <Label>Social Links</Label>
-            <select
-              className="w-full border rounded p-2"
-              value={template.connectStyle ? "grid" : "list"}
-              onChange={(e) =>
-                setTemplate({ ...template, is_hidden: e.target.value === "1" })
-              }
-            >
-              <option value="grid">Grid</option>
-              <option value="list">List</option>
-              <option value="compact">Compact</option>
-            </select>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Colors */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Colors</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {["primary", "secondary", "accent", "background", "text"].map(
-            (key) => (
-              <div key={key}>
-                <Label className="capitalize">{key}</Label>
-                <Input
-                  type="color"
-                  value={
-                    template.colors?.[key] ||
-                    (key === "background" ? "#ffffff" : "#000000")
-                  }
-                  onChange={(e) => updateColor(key, e.target.value)}
-                />
-              </div>
-            )
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Pricing Info */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Pricing</CardTitle>
-        </CardHeader>
-
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Premium Toggle */}
-          <div className="md:col-span-2">
-            <Label>Premium?</Label>
-            <select
-              className="border rounded p-2 w-full"
-              value={template.is_premium ? "1" : "0"}
-              onChange={(e) =>
-                setTemplate({ ...template, is_premium: e.target.value === "1" })
-              }
-            >
-              <option value="0">No</option>
-              <option value="1">Yes</option>
-            </select>
-          </div>
-
-          {/* Show pricing fields ONLY if Premium */}
-          {template.is_premium && (
-            <>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="space-y-6">
+          {/* Basic Info */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Basic Info</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div>
-                <Label>Price (auto-calculated)</Label>
+                <Label>Slug</Label>
                 <Input
-                  type="number"
-                  value={template.price || ""}
+                  value={template.slug}
                   disabled
                   className="bg-gray-100 cursor-not-allowed"
                 />
               </div>
               <div>
-                <Label>Original Price</Label>
+                <Label>Name</Label>
                 <Input
-                  type="number"
-                  value={template.original_price || ""}
-                  onChange={(e) => {
-                    const original = Number(e.target.value) || 0;
-                    const discount = Number(template.discount) || 0;
-                    const calculated = original - (original * discount) / 100;
-
-                    setTemplate({
-                      ...template,
-                      original_price: original,
-                      price: calculated,
-                    });
-                  }}
+                  value={template.name}
+                  onChange={(e) =>
+                    setTemplate({ ...template, name: e.target.value })
+                  }
                 />
               </div>
               <div>
-                <Label>Discount (%)</Label>
-                <Input
-                  type="number"
-                  value={template.discount || ""}
-                  onChange={(e) => {
-                    const discount = Number(e.target.value) || 0;
-                    const original = Number(template.original_price) || 0;
-                    const calculated = original - (original * discount) / 100;
-
-                    setTemplate({
-                      ...template,
-                      discount,
-                      price: calculated,
-                    });
-                  }}
+                <Label>Description</Label>
+                <Textarea
+                  value={template.description}
+                  onChange={(e) =>
+                    setTemplate({ ...template, description: e.target.value })
+                  }
                 />
               </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
 
-      {/* Visibility / Hide Template */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Visibility</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div>
-            <Label>Hide this template?</Label>
-            <select
-              className="border rounded p-2 w-full"
-              value={template.is_hidden ? "1" : "0"}
-              onChange={(e) =>
-                setTemplate({ ...template, is_hidden: e.target.value === "1" })
-              }
-            >
-              <option value="0">No (Visible)</option>
-              <option value="1">Yes (Hidden)</option>
-            </select>
-          </div>
-        </CardContent>
-      </Card>
+          {/* Visibility / Hide Template */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Design Customization</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label>Social Links</Label>
+                <select
+                  className="w-full border rounded p-2"
+                  value={template.socialStyle ? "default" : "circles"}
+                  onChange={(e) =>
+                    setTemplate({
+                      ...template,
+                      is_hidden: e.target.value === "1",
+                    })
+                  }
+                >
+                  <option value="default">Default</option>
+                  <option value="circles">Circles</option>
+                  <option value="fullblock">Full Block</option>
+                </select>
+              </div>
+              <div>
+                <Label>Social Links</Label>
+                <select
+                  className="w-full border rounded p-2"
+                  value={template.connectStyle ? "grid" : "list"}
+                  onChange={(e) =>
+                    setTemplate({
+                      ...template,
+                      is_hidden: e.target.value === "1",
+                    })
+                  }
+                >
+                  <option value="grid">Grid</option>
+                  <option value="list">List</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </div>
+            </CardContent>
+          </Card>
 
-      {/* Save Button */}
-      <Button onClick={saveTemplate} disabled={saving} className="mt-6">
-        {saving ? "Saving..." : "Save Changes"}
-      </Button>
+          {/* Colors */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Colors</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {["primary", "secondary", "accent", "background", "text"].map(
+                (key) => (
+                  <div key={key}>
+                    <Label className="capitalize">{key}</Label>
+                    <Input
+                      type="color"
+                      value={
+                        template.colors?.[key] ||
+                        (key === "background" ? "#ffffff" : "#000000")
+                      }
+                      onChange={(e) => updateColor(key, e.target.value)}
+                    />
+                  </div>
+                )
+              )}
+            </CardContent>
+          </Card>
 
-      {/* Live Preview */}
-      <div className="mt-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Live Preview</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <MinimalClean
-              socialStyle={template.socialStyle}
-              connectStyle={template.connectStyle}
-              colors={template.colors}
-              fonts={template.fonts}
-            />
-          </CardContent>
-        </Card>
+          {/* Pricing Info */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Pricing</CardTitle>
+            </CardHeader>
+
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Premium Toggle */}
+              <div className="md:col-span-2">
+                <Label>Premium?</Label>
+                <select
+                  className="border rounded p-2 w-full"
+                  value={template.is_premium ? "1" : "0"}
+                  onChange={(e) =>
+                    setTemplate({
+                      ...template,
+                      is_premium: e.target.value === "1",
+                    })
+                  }
+                >
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+
+              {/* Show pricing fields ONLY if Premium */}
+              {template.is_premium && (
+                <>
+                  <div>
+                    <Label>Price (auto-calculated)</Label>
+                    <Input
+                      type="number"
+                      value={template.price || ""}
+                      disabled
+                      className="bg-gray-100 cursor-not-allowed"
+                    />
+                  </div>
+                  <div>
+                    <Label>Original Price</Label>
+                    <Input
+                      type="number"
+                      value={template.original_price || ""}
+                      onChange={(e) => {
+                        const original = Number(e.target.value) || 0;
+                        const discount = Number(template.discount) || 0;
+                        const calculated =
+                          original - (original * discount) / 100;
+
+                        setTemplate({
+                          ...template,
+                          original_price: original,
+                          price: calculated,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <Label>Discount (%)</Label>
+                    <Input
+                      type="number"
+                      value={template.discount || ""}
+                      onChange={(e) => {
+                        const discount = Number(e.target.value) || 0;
+                        const original = Number(template.original_price) || 0;
+                        const calculated =
+                          original - (original * discount) / 100;
+
+                        setTemplate({
+                          ...template,
+                          discount,
+                          price: calculated,
+                        });
+                      }}
+                    />
+                  </div>
+                </>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Visibility / Hide Template */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Visibility</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div>
+                <Label>Hide this template?</Label>
+                <select
+                  className="border rounded p-2 w-full"
+                  value={template.is_hidden ? "1" : "0"}
+                  onChange={(e) =>
+                    setTemplate({
+                      ...template,
+                      is_hidden: e.target.value === "1",
+                    })
+                  }
+                >
+                  <option value="0">No (Visible)</option>
+                  <option value="1">Yes (Hidden)</option>
+                </select>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Save Button */}
+          <Button onClick={saveTemplate} disabled={saving} className="mt-6">
+            {saving ? "Saving..." : "Save Changes"}
+          </Button>
+        </div>
+
+        <div className="space-y-6">
+          {/* Live Preview */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Live Preview</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <MinimalClean
+                social_style={template.socialStyle}
+                connect_style={template.connectStyle}
+                colors={template.colors}
+                fonts={template.fonts}
+              />
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
-  ); 
+  );
 }

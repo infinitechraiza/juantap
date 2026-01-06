@@ -17,7 +17,7 @@ export function TopTemplates() {
   const paginatedTemplates = topTemplates.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
-  ) 
+  )
 
   useEffect(() => {
     async function fetchTopTemplates() {
@@ -35,21 +35,12 @@ export function TopTemplates() {
           },
         })
 
-        if (!res.ok) {
-          if (res.status === 404) {
-            console.warn("Top templates endpoint returned 404; falling back to empty list")
-            setTopTemplates([])
-            setCurrentPage(1)
-            return
-          }
-          const text = await res.text().catch(() => null)
-          throw new Error(`HTTP ${res.status}${text ? ` - ${text}` : ""}`)
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
         let data = await res.json()
 
         data = data.sort((a, b) => (b.unlocks ?? 0) - (a.unlocks ?? 0))
- 
+
         setTopTemplates(data)
         setCurrentPage(1)
       } catch (err) {
@@ -72,22 +63,22 @@ export function TopTemplates() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl font-bold bg-gradient-to-br from-blue-500 via-blue-600 to-blue-600 bg-clip-text text-transparent">
+        <CardTitle className="text-xl font-bold bg-white">
           Top Performing Templates
         </CardTitle>
       </CardHeader>
       <CardContent>
         {paginatedTemplates.length === 0 ? (
-          <p className="text-sm text-gray-500">No data available</p> 
+          <p className="text-sm text-gray-500">No data available</p>
         ) : (
           <div className="space-y-4">
             {paginatedTemplates.map((template, index) => (
               <div
                 key={template.id}
-                className="relative flex items-center space-x-4 p-4 rounded-lg bg-gradient-to-br from-blue-100 via-pink-200blue to-blue-600 p-[2px]"
+                className="relative flex items-center space-x-4 p-4 rounded-lg bg-gradient-to-br from-blue-100 via-blue-200 to-blue-600 p-[2px]"
               >
                 <div className="flex items-center space-x-4 w-full bg-white rounded-lg p-4">
-                  <div className="flex items-center justify-center w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 text-white rounded-full text-sm font-semibold">
+                  <div className="flex items-center justify-center w-8 h-8 bg-gradient-to-br from-blue-100 via-blue-200 to-blue-600 text-white rounded-full text-sm font-semibold">
                     {(currentPage - 1) * ITEMS_PER_PAGE + index + 1}
                   </div>
 
@@ -140,7 +131,7 @@ export function TopTemplates() {
               </div>
             ))}
 
-            {/* Pagination Controls */} 
+            {/* Pagination Controls */}
             {totalPages > 1 && (
               <div className="flex justify-between items-center pt-4">
                 <Button
@@ -151,7 +142,7 @@ export function TopTemplates() {
                 >
                   Previous
                 </Button>
-                <span className="text-sm text-gray-600"> 
+                <span className="text-sm text-gray-600">
                   Page {currentPage} of {totalPages}
                 </span>
                 <Button
@@ -159,7 +150,6 @@ export function TopTemplates() {
                   size="sm"
                   onClick={handleNext}
                   disabled={currentPage === totalPages}
- 
                 >
                   Next
                 </Button>
@@ -170,4 +160,4 @@ export function TopTemplates() {
       </CardContent>
     </Card>
   )
-} 
+}

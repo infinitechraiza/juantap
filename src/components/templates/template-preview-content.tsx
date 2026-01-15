@@ -11,7 +11,7 @@ export function TemplatePreviewContent({
   template,
 }: TemplatePreviewContentProps) {
   return (
-    <div className="space-y-6"> 
+    <div className="space-y-6">
       {/* Template Details */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Colors */}
@@ -55,17 +55,65 @@ export function TemplatePreviewContent({
                   backgroundColor: template?.colors?.background ?? "#ddd",
                 }}
               />
-              <span className="text-xs text-gray-600">Background</span>
+              <span className="text-xs text-gray-600">Card Background</span>
             </div>
 
             <div className="text-center">
               <div
                 className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
-                style={{ backgroundColor: template?.colors?.text ?? "#ddd" }}
+                style={{
+                  backgroundColor: template?.colors?.coverBackground ?? "#ddd",
+                }}
               />
-              <span className="text-xs text-gray-600">Text</span>
+              <span className="text-xs text-gray-600">Cover Background</span>
             </div>
-          </div> 
+
+            <div className="text-center">
+              <div
+                className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
+                style={{
+                  backgroundColor: template?.colors?.nameBackground ?? "#ddd",
+                }}
+              />
+              <span className="text-xs text-gray-600">Name Background</span>
+            </div>
+
+            <div className="text-center">
+              <div
+                className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
+                style={{
+                  backgroundColor: template?.colors?.icon ?? "#ddd",
+                }}
+              />
+              <span className="text-xs text-gray-600">Icon</span>
+            </div>
+
+            <div className="text-center">
+              <div
+                className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
+                style={{
+                  backgroundColor: template?.colors?.border ?? "#ddd",
+                }}
+              />
+              <span className="text-xs text-gray-600">Border</span>
+            </div>
+
+            <div className="text-center">
+              <div
+                className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
+                style={{ backgroundColor: template?.colors?.title ?? "#ddd" }}
+              />
+              <span className="text-xs text-gray-600">Title</span>
+            </div>
+
+             <div className="text-center">
+              <div
+                className="w-12 h-12 rounded-lg border-2 border-gray-200 mx-auto mb-2"
+                style={{ backgroundColor: template?.colors?.description ?? "#ddd" }}
+              />
+              <span className="text-xs text-gray-600">Description</span>
+            </div>
+          </div>
         </Card>
 
         {/* Typography */}
@@ -91,7 +139,7 @@ export function TemplatePreviewContent({
                 className="text-base"
                 style={{ fontFamily: template?.fonts?.body ?? "sans-serif" }}
               >
-                {!template?.fonts?.body ? "N/A" : template?.fonts?.body} 
+                {!template?.fonts?.body ? "N/A" : template?.fonts?.body}
               </p>
             </div>
           </div>
@@ -110,7 +158,7 @@ export function TemplatePreviewContent({
             (template?.features ?? []).map((feature) => (
               <div key={feature} className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full" />
-                <span className="text-sm text-gray-700">{feature}</span> 
+                <span className="text-sm text-gray-700">{feature}</span>
               </div>
             ))
           ) : (
@@ -133,7 +181,7 @@ export function TemplatePreviewContent({
                 key={tag}
                 variant="outline"
                 className="flex px-2 pb-1 items-center rounded-lg"
-              > 
+              >
                 {tag}
               </Badge>
             ))
@@ -143,5 +191,5 @@ export function TemplatePreviewContent({
         </div>
       </Card>
     </div>
-  ); 
+  );
 }

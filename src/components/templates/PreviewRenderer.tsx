@@ -122,7 +122,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
       style={{ backgroundColor: "#f9fafb" }}
     >
       <div
-        className="w-full max-w-lg shadow-lg rounded-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-lg h-full shadow-lg rounded-2xl overflow-hidden flex flex-col"
         style={{
           backgroundColor: template?.colors?.background,
           fontFamily: template?.fonts?.body,

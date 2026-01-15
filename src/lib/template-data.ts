@@ -20,7 +20,7 @@ export interface Template {
   fonts?: any;
   layout?: string;
   social_style?: string;
-  connection_style?: string;
+  connect_style?: string;
   tags?: any;
   is_popular: boolean;
   is_new: boolean;
